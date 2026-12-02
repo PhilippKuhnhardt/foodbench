@@ -1,4 +1,4 @@
-"""foodbench command line: new, photos, check, import-diary, run, report."""
+"""foodbench command line: new, photos, check, import-diary, run, report, release."""
 
 from __future__ import annotations
 
@@ -9,12 +9,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from foodbench import estimators, importer, photos, run, score
-from foodbench.dataset import MODES, DataError, load_meals
+from foodbench import estimators, importer, photos, publish, run, score
+from foodbench.dataset import MODES, TARGETS, DataError, load_meals
 
 ROOT = Path.cwd()
 MEALS = ROOT / "data" / "meals"
 RESULTS = ROOT / "results"
+SITE_DATA = ROOT / "site" / "data"
 CONFIG = ROOT / "estimators.toml"
 
 TEMPLATE = {
@@ -23,11 +24,21 @@ TEMPLATE = {
     "truth": {
         "method": "weighed",
         "items": [
-            {"name": "Spaghetti, cooked", "weight_g": 0, "carbs_per_100g": 0, "source": "package label"},
-            {"name": "Bolognese sauce", "weight_g": 0, "carbs_per_100g": 0, "source": "BLS 4.0"},
+            {
+                "name": "Spaghetti, cooked",
+                "weight_g": 0,
+                "per_100g": {"carbs": 0, "fat": 0, "protein": 0},
+                "source": "package label",
+            },
+            {
+                "name": "Bolognese sauce",
+                "weight_g": 0,
+                "per_100g": {"carbs": 0, "fat": 0, "protein": 0},
+                "source": "BLS 4.0",
+            },
         ],
     },
-    "inputs": {"photos": [], "text": "", "text_detailed": ""},
+    "inputs": {"photos": [], "text": ""},
     "tags": ["home"],
 }
 
@@ -107,12 +118,23 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_report(_: argparse.Namespace) -> int:
-    meals = _meals()
-    text = score.report(score.score_all(RESULTS, meals), meals)
+def cmd_report(args: argparse.Namespace) -> int:
+    """Rewrites site/data/latest.json and results/REPORT.md from all stored results."""
+    data = publish.latest(RESULTS, _meals(), SITE_DATA)
+    text = score.report(data, getattr(args, "target", "carbs"))
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "REPORT.md").write_text(text + "\n", encoding="utf-8")
     print(text)
+    return 0
+
+
+def cmd_release(args: argparse.Namespace) -> int:
+    try:
+        data = publish.release(RESULTS, _meals(), SITE_DATA, args.version)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    print(f"{args.version}: {data['meals']['count']} meals, {len(data['estimators'])} estimators")
     return 0
 
 
@@ -146,8 +168,13 @@ def main(argv: list[str] | None = None) -> int:
     go.add_argument("--dry-run", action="store_true", help="only count what would be asked")
     go.set_defaults(func=cmd_run)
 
-    rep = commands.add_parser("report", help="score the stored results into results/REPORT.md")
+    rep = commands.add_parser("report", help="score the stored results into site/data/latest.json and REPORT.md")
+    rep.add_argument("--target", default="carbs", choices=list(TARGETS))
     rep.set_defaults(func=cmd_report)
+
+    rel = commands.add_parser("release", help="freeze the current meals and results as a version (v1, v2, …)")
+    rel.add_argument("version")
+    rel.set_defaults(func=cmd_release)
 
     args = parser.parse_args(argv)
     return args.func(args)

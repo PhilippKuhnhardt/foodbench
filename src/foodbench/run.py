@@ -78,7 +78,6 @@ def run(
             "meal_fingerprint": meal.fingerprint(),
             "mode": mode,
             "repeat": repeat,
-            "truth_g": meal.carbs_g,
             "at": datetime.now(UTC).isoformat(timespec="seconds"),
         }
         try:

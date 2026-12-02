@@ -1,0 +1,50 @@
+{
+ "version": "latest",
+ "created": "2026-12-02",
+ "meals": {
+  "count": 0,
+  "with_photos": 0,
+  "by_truth": {
+   "weighed": 0,
+   "label": 0,
+   "diary": 0
+  },
+  "with_target": {
+   "carbs": 0,
+   "fat": 0,
+   "protein": 0,
+   "kcal": 0,
+   "fpe": 0
+  }
+ },
+ "modes": {
+  "photo": "photo only",
+  "photo_text": "photo and short text",
+  "text": "short text only"
+ },
+ "targets": {
+  "carbs": {
+   "label": "carbohydrates (g)",
+   "tolerance": 10.0
+  },
+  "fat": {
+   "label": "fat (g)",
+   "tolerance": 5.0
+  },
+  "protein": {
+   "label": "protein (g)",
+   "tolerance": 5.0
+  },
+  "kcal": {
+   "label": "energy (kcal)",
+   "tolerance": 100.0
+  },
+  "fpe": {
+   "label": "fat-protein units (FPE)",
+   "tolerance": 0.5
+  }
+ },
+ "estimators": [],
+ "scores": [],
+ "meal_results": []
+}

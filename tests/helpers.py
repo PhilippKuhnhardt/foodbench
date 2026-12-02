@@ -27,11 +27,11 @@ def meal(root: Path, meal_id: str, **overrides: Any) -> Path:
         "truth": {
             "method": "weighed",
             "items": [
-                {"name": "Spaghetti", "weight_g": 200, "carbs_per_100g": 30},
-                {"name": "Sauce", "carbs_g": 8},
+                {"name": "Spaghetti", "weight_g": 200, "per_100g": {"carbs": 30, "fat": 1, "protein": 5}},
+                {"name": "Sauce", "carbs_g": 8, "fat_g": 10, "protein_g": 12},
             ],
         },
-        "inputs": {"photos": [], "text": "Spaghetti Bolognese", "text_detailed": ""},
+        "inputs": {"photos": [], "text": "Spaghetti Bolognese"},
     }
     data.update(overrides)
     for name in data["inputs"].get("photos") or []:

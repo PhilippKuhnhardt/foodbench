@@ -16,16 +16,11 @@ class EstimatorsTest(unittest.TestCase):
 
     def test_prompt_shows_only_the_mode_inputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            loaded = load_meal(
-                meal(
-                    Path(tmp),
-                    "a",
-                    inputs={"photos": ["photo-1.jpg"], "text": "Pasta", "text_detailed": "Pasta, voller Teller"},
-                )
-            )
-            self.assertEqual(len(estimators.prompt(loaded, "photo")[1]), 1)
-            self.assertNotIn("Pasta", estimators.prompt(loaded, "photo")[0])
-            text, images = estimators.prompt(loaded, "text_detailed")
+            loaded = load_meal(meal(Path(tmp), "a", inputs={"photos": ["photo-1.jpg"], "text": "Pasta, voller Teller"}))
+            text, images = estimators.prompt(loaded, "photo")
+            self.assertEqual(len(images), 1)
+            self.assertNotIn("Pasta", text)
+            text, images = estimators.prompt(loaded, "text")
             self.assertEqual(images, [])
             self.assertIn("voller Teller", text)
 
@@ -51,6 +46,7 @@ class ImportTest(unittest.TestCase):
         "kind": "snack",
         "carbs_certainty": "weighed",
         "agent_carbs_g": 11.0,
+        "agent_fat_g": 4.6,
         "photos": [],
         "place": "Büro",
     }
@@ -60,7 +56,7 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(data["id"], "diary-2026-11-24-7bd246cf")
         self.assertEqual(data["truth"]["items"][0]["carbs_g"], 11.0)
         self.assertEqual(data["inputs"]["text_source"], "app_description")
-        self.assertEqual(data["baselines"], {"app": 11.0})
+        self.assertEqual(data["baselines"], {"app": {"carbs_g": 11.0, "fat_g": 4.6}})
         self.assertNotIn("Büro", str(data))
         self.assertNotIn("12:31", str(data))
 

@@ -1,14 +1,26 @@
-# Estimators compared by `foodbench run`. Each one is a model at a provider, optionally with grounding
-# tools (see src/foodbench/tools.py) or the provider's own web search. Keys come from the environment:
+# Estimators compared by `foodbench run`. Each one is a model at a provider, optionally with a grounding
+# tool (src/foodbench/tools.py) or the provider's own web search. Keys come from the environment:
 # ANTHROPIC_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY (FDC_API_KEY for the USDA tool, else DEMO_KEY).
 # Costs: OpenRouter reports them; for the others set price_input / price_output in USD per million tokens.
-# Renaming an estimator starts its results from scratch; change the name whenever the setup changes.
+# An estimator's name is its identity in the results: give a changed setup a new name.
+#
+# Every model runs without tools; the tool variants run on one model per vendor to keep the bill small.
 
-# The model the app's meal agent uses today.
+# OpenAI. gpt-6.2-sol is what the app's meal agent uses today.
 [[estimator]]
 name = "gpt-6.2-sol"
 provider = "openai"
 model = "gpt-6.2-sol"
+
+[[estimator]]
+name = "gpt-6.2-terra"
+provider = "openai"
+model = "gpt-6.2-terra"
+
+[[estimator]]
+name = "gpt-6.2-luna"
+provider = "openai"
+model = "gpt-6.2-luna"
 
 [[estimator]]
 name = "gpt-6.2-sol+usda"
@@ -22,10 +34,21 @@ provider = "openai"
 model = "gpt-6.2-sol"
 web_search = true
 
+# Anthropic.
 [[estimator]]
 name = "claude-opus-5-5"
 provider = "anthropic"
 model = "claude-opus-5-5"
+
+[[estimator]]
+name = "claude-sonnet-5-5"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+
+[[estimator]]
+name = "claude-haiku-5-5"
+provider = "anthropic"
+model = "claude-haiku-5-5"
 
 [[estimator]]
 name = "claude-opus-5-5+usda"
@@ -34,12 +57,24 @@ model = "claude-opus-5-5"
 tools = ["usda"]
 
 [[estimator]]
-name = "claude-sonnet-5-5"
+name = "claude-opus-5-5+web"
 provider = "anthropic"
-model = "claude-sonnet-5-5"
+model = "claude-opus-5-5"
+web_search = true
 
-# Gemini and other models through OpenRouter: put the model id from openrouter.ai/models here.
-# [[estimator]]
-# name = "gemini"
-# provider = "openrouter"
-# model = "google/<model id>"
+# Google, through OpenRouter (web search there is OpenRouter's own, not Google's).
+[[estimator]]
+name = "gemini-3.1-pro"
+provider = "openrouter"
+model = "google/gemini-3.1-pro-preview"
+
+[[estimator]]
+name = "gemini-3.8-flash"
+provider = "openrouter"
+model = "google/gemini-3.8-flash"
+
+[[estimator]]
+name = "gemini-3.1-pro+usda"
+provider = "openrouter"
+model = "google/gemini-3.1-pro-preview"
+tools = ["usda"]

@@ -1,0 +1,58 @@
+name: benchmark
+
+# Asks the estimators for every estimate that is still missing, rewrites the dashboard's latest data and
+# commits the results to main. Run it by hand after new meals were merged. Needs the repository secrets
+# ANTHROPIC_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY and optionally FDC_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      estimators:
+        description: "Estimator names from estimators.toml, space separated (empty: all)"
+        required: false
+        default: ""
+      repeats:
+        description: "Estimates per meal and input"
+        required: false
+        default: "3"
+      release:
+        description: "Also freeze the result as this version, e.g. v1 (empty: no release)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      FDC_API_KEY: ${{ secrets.FDC_API_KEY }}
+      ESTIMATORS: ${{ inputs.estimators }}
+      REPEATS: ${{ inputs.repeats }}
+      RELEASE: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run foodbench check
+      - name: Run
+        # ESTIMATORS is split into names on purpose.
+        run: uv run foodbench run --repeats "$REPEATS" ${ESTIMATORS:+--estimators $ESTIMATORS}
+      - name: Release
+        if: inputs.release != ''
+        run: uv run foodbench release "$RELEASE"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results site/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Benchmark results ${RELEASE:-latest}"
+          git push

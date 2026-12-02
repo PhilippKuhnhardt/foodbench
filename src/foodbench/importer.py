@@ -1,9 +1,9 @@
 """Import carb entries marked as weighed from the diabetes app's read API (/api/v1/meal-records).
 
-The entry's carbs are the truth ("diary"); the text is what the user told the app's meal agent
-(`agent_user_turns`), or the saved description where the app does not expose those words yet, which
+The entry's carbs are the truth ("diary"; fat and protein stay unknown); the text is what the user told
+the app's meal agent (`agent_user_turns`), or the saved description where the app does not expose those words yet, which
 the agent wrote after it knew the answer and is marked as such (`text_source`). The agent's estimate
-becomes the baseline `app`. Only the date is kept: no time, place or dish history."""
+(carbs, fat, protein) becomes the baseline `app`. Only the date is kept: no time, place or dish history."""
 
 from __future__ import annotations
 
@@ -57,7 +57,13 @@ def to_meal(record: dict[str, Any], photo_names: list[str]) -> dict[str, Any]:
         "tags": [tag for tag in ("diary", record.get("kind")) if tag],
     }
     if isinstance(record.get("agent_carbs_g"), (int, float)):
-        meal["baselines"] = {"app": float(record["agent_carbs_g"])}
+        meal["baselines"] = {
+            "app": {
+                f"{macro}_g": float(record[f"agent_{macro}_g"])
+                for macro in ("carbs", "fat", "protein")
+                if isinstance(record.get(f"agent_{macro}_g"), (int, float))
+            }
+        }
     return meal
 
 

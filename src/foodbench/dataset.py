@@ -1,8 +1,8 @@
-"""Meals with a known carbohydrate amount, one folder each under data/meals/<id>/.
+"""Meals with known nutrients, one folder each under data/meals/<id>/.
 
-meal.json holds the truth (weighed items or a trusted diary value), the inputs an estimator may see
-(photos, a short text as typed in the app, an optional detailed text) and, for imported meals, what
-the app's meal agent said back then. See docs/data-format.md."""
+meal.json holds the truth (weighed items with nutrients per 100 g, or fixed amounts), the inputs an
+estimator may see (photos and the short text as typed in the app) and, for meals imported from the app,
+what its meal agent said back then. See docs/data-format.md."""
 
 from __future__ import annotations
 
@@ -12,12 +12,23 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-# What an estimator is shown. A mode is skipped for a meal that lacks its inputs.
+# What an estimator is shown; the same inputs the app's meal agent gets. A mode is skipped for a meal
+# that lacks its inputs.
 MODES = {
-    "photo": "photos only",
-    "photo_text": "photos and the short text",
-    "text": "short text only, as typed in the app",
-    "text_detailed": "detailed text only",
+    "photo": "photo only",
+    "photo_text": "photo and short text",
+    "text": "short text only",
+}
+# Macronutrients given per item (grams). Energy and fat-protein units follow from them.
+MACROS = ("carbs", "fat", "protein")
+# What is scored. kcal = 4 x carbs + 9 x fat + 4 x protein (Atwater, fiber and alcohol left out);
+# FPE (fat-protein units) = (9 x fat + 4 x protein) / 100, as the app's calculated surcharge uses them.
+TARGETS = {
+    "carbs": "carbohydrates (g)",
+    "fat": "fat (g)",
+    "protein": "protein (g)",
+    "kcal": "energy (kcal)",
+    "fpe": "fat-protein units (FPE)",
 }
 TRUTH_METHODS = ("weighed", "label", "diary")
 PHOTO_SUFFIXES = (".jpg", ".jpeg")
@@ -27,12 +38,24 @@ class DataError(ValueError):
     pass
 
 
+def derived(values: dict[str, float | None]) -> dict[str, float | None]:
+    """All targets from the three macros; kcal and FPE only when every macro they need is known."""
+    carbs, fat, protein = values.get("carbs"), values.get("fat"), values.get("protein")
+    fat_protein = None if fat is None or protein is None else 9 * fat + 4 * protein
+    return {
+        "carbs": carbs,
+        "fat": fat,
+        "protein": protein,
+        "kcal": None if carbs is None or fat_protein is None else round(4 * carbs + fat_protein, 1),
+        "fpe": None if fat_protein is None else round(fat_protein / 100, 2),
+    }
+
+
 @dataclass
 class Item:
     name: str
-    carbs_g: float
+    grams: dict[str, float | None]
     weight_g: float | None = None
-    carbs_per_100g: float | None = None
     source: str = ""
 
 
@@ -45,13 +68,22 @@ class Meal:
     items: list[Item]
     photos: list[Path]
     text: str
-    text_detailed: str
     tags: list[str] = field(default_factory=list)
-    baselines: dict[str, float] = field(default_factory=dict)
+    baselines: dict[str, dict[str, float | None]] = field(default_factory=dict)
+
+    @property
+    def truth(self) -> dict[str, float | None]:
+        """Each target summed over the items; None where any item lacks the macro."""
+        sums: dict[str, float | None] = {}
+        for macro in MACROS:
+            values = [item.grams.get(macro) for item in self.items]
+            known = [value for value in values if value is not None]
+            sums[macro] = round(sum(known), 1) if len(known) == len(values) else None
+        return derived(sums)
 
     @property
     def carbs_g(self) -> float:
-        return round(sum(item.carbs_g for item in self.items), 1)
+        return self.truth["carbs"] or 0.0
 
     def has_inputs(self, mode: str) -> bool:
         if mode == "photo":
@@ -60,25 +92,22 @@ class Meal:
             return bool(self.photos and self.text)
         if mode == "text":
             return bool(self.text)
-        if mode == "text_detailed":
-            return bool(self.text_detailed)
         raise DataError(f"unknown mode {mode!r}")
 
     def fingerprint(self) -> str:
         """Changes when anything an estimator sees changes, so cached results are redone."""
-        digest = hashlib.sha256()
-        digest.update(self.text.encode())
-        digest.update(b"\0")
-        digest.update(self.text_detailed.encode())
+        digest = hashlib.sha256(self.text.encode())
         for photo in self.photos:
             digest.update(b"\0")
             digest.update(photo.read_bytes())
         return digest.hexdigest()[:16]
 
 
-def _number(value: Any, where: str) -> float:
+def _number(value: Any, where: str, top: float | None = None) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
         raise DataError(f"{where}: expected a number >= 0, got {value!r}")
+    if top is not None and value > top:
+        raise DataError(f"{where}: {value} is above {top}")
     return float(value)
 
 
@@ -86,17 +115,23 @@ def _item(raw: Any, where: str) -> Item:
     if not isinstance(raw, dict) or not str(raw.get("name") or "").strip():
         raise DataError(f"{where}: an item needs a name")
     name = str(raw["name"]).strip()
-    if "carbs_g" in raw:
-        if "weight_g" in raw or "carbs_per_100g" in raw:
-            raise DataError(f"{where} ({name}): give carbs_g or weight_g with carbs_per_100g, not both")
-        return Item(name, _number(raw["carbs_g"], where), source=str(raw.get("source") or ""))
-    if "weight_g" not in raw or "carbs_per_100g" not in raw:
-        raise DataError(f"{where} ({name}): needs carbs_g, or weight_g and carbs_per_100g")
-    weight = _number(raw["weight_g"], where)
-    per_100 = _number(raw["carbs_per_100g"], where)
-    if per_100 > 100:
-        raise DataError(f"{where} ({name}): carbs_per_100g above 100")
-    return Item(name, weight * per_100 / 100, weight, per_100, str(raw.get("source") or ""))
+    where = f"{where} ({name})"
+    source = str(raw.get("source") or "")
+    if "per_100g" in raw:
+        if any(f"{macro}_g" in raw for macro in MACROS):
+            raise DataError(f"{where}: give per_100g with weight_g, or fixed grams, not both")
+        per_100 = raw["per_100g"]
+        if not isinstance(per_100, dict) or "carbs" not in per_100:
+            raise DataError(f"{where}: per_100g needs at least carbs")
+        weight = _number(raw.get("weight_g"), f"{where} weight_g")
+        values = {m: _number(per_100[m], f"{where} per_100g.{m}", 100) if m in per_100 else None for m in MACROS}
+        if sum(v or 0 for v in values.values()) > 100:
+            raise DataError(f"{where}: per_100g adds up to more than 100 g")
+        return Item(name, {m: None if v is None else weight * v / 100 for m, v in values.items()}, weight, source)
+    if "carbs_g" not in raw:
+        raise DataError(f"{where}: needs carbs_g (with fat_g, protein_g where known), or weight_g with per_100g")
+    grams = {m: _number(raw[f"{m}_g"], f"{where} {m}_g") if f"{m}_g" in raw else None for m in MACROS}
+    return Item(name, grams, None, source)
 
 
 def load_meal(folder: Path) -> Meal:
@@ -124,12 +159,15 @@ def load_meal(folder: Path) -> Meal:
             raise DataError(f"{where}: photo {name!r} missing or not a JPEG (run `foodbench photos`)")
         photos.append(photo)
     text = str(inputs.get("text") or "").strip()
-    text_detailed = str(inputs.get("text_detailed") or "").strip()
-    if not (photos or text or text_detailed):
+    if not (photos or text):
         raise DataError(f"{where}: inputs need photos or a text")
-    baselines = {
-        str(name): _number(value, f"{where} baselines.{name}") for name, value in (raw.get("baselines") or {}).items()
-    }
+    baselines = {}
+    for name, value in (raw.get("baselines") or {}).items():
+        given = value if isinstance(value, dict) else {"carbs_g": value}
+        grams = {
+            m: _number(given[f"{m}_g"], f"{where} baselines.{name}") if f"{m}_g" in given else None for m in MACROS
+        }
+        baselines[str(name)] = derived(grams)
     return Meal(
         id=folder.name,
         folder=folder,
@@ -138,7 +176,6 @@ def load_meal(folder: Path) -> Meal:
         items=items,
         photos=photos,
         text=text,
-        text_detailed=text_detailed,
         tags=[str(tag) for tag in raw.get("tags") or []],
         baselines=baselines,
     )
