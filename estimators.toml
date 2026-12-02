@@ -1,0 +1,45 @@
+# Estimators compared by `foodbench run`. Each one is a model at a provider, optionally with grounding
+# tools (see src/foodbench/tools.py) or the provider's own web search. Keys come from the environment:
+# ANTHROPIC_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY (FDC_API_KEY for the USDA tool, else DEMO_KEY).
+# Costs: OpenRouter reports them; for the others set price_input / price_output in USD per million tokens.
+# Renaming an estimator starts its results from scratch; change the name whenever the setup changes.
+
+# The model the app's meal agent uses today.
+[[estimator]]
+name = "gpt-6.2-sol"
+provider = "openai"
+model = "gpt-6.2-sol"
+
+[[estimator]]
+name = "gpt-6.2-sol+usda"
+provider = "openai"
+model = "gpt-6.2-sol"
+tools = ["usda"]
+
+[[estimator]]
+name = "gpt-6.2-sol+web"
+provider = "openai"
+model = "gpt-6.2-sol"
+web_search = true
+
+[[estimator]]
+name = "claude-opus-5-5"
+provider = "anthropic"
+model = "claude-opus-5-5"
+
+[[estimator]]
+name = "claude-opus-5-5+usda"
+provider = "anthropic"
+model = "claude-opus-5-5"
+tools = ["usda"]
+
+[[estimator]]
+name = "claude-sonnet-5-5"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+
+# Gemini and other models through OpenRouter: put the model id from openrouter.ai/models here.
+# [[estimator]]
+# name = "gemini"
+# provider = "openrouter"
+# model = "google/<model id>"
