@@ -24,8 +24,8 @@ their config names.
 
 ## Metrics
 
-Each meal is estimated three times per estimator and input; the mean is the meal's estimate, the spread
-between the three shows consistency. Per nutrient: mean absolute error (MAE) with a 95 % bootstrap
+Each meal is estimated once per estimator and input, as most model benchmarks do (`--repeats` asks more
+often; the mean is then the meal's estimate and the spread between repeats is shown). Per nutrient: mean absolute error (MAE) with a 95 % bootstrap
 interval, median absolute error, bias (positive carbs = too much insulin), share within a tolerance
 (±10 g carbs, ±5 g fat or protein, ±100 kcal, ±0.5 FPE), mean percentage error, and for carbs how
 often the truth lies in the model's own range; plus cost and time per estimate. A nutrient is scored

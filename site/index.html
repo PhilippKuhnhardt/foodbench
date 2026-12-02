@@ -4,83 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>foodbench</title>
-  <meta name="description" content="How well do language models estimate carbohydrates, fat and protein of a meal from a photo or a short text?">
+  <meta name="description" content="A private benchmark for nutrient estimation of meals by language models.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="wrap">
-    <h1>foodbench</h1>
-    <p class="lede">How well do language models estimate the carbohydrates, fat and protein of a meal from a
-      photo or a short text, and do lookup tools help? Measured on weighed meals of one person with type 1
-      diabetes, with the inputs a diabetes diary app gives its meal agent.</p>
+  <header class="wrap top">
+    <div>
+      <h1>foodbench</h1>
+      <p class="lede">A private benchmark for nutrient estimation of meals by language models.</p>
+    </div>
     <div class="stats" id="stats"></div>
   </header>
 
+  <nav class="controls wrap" aria-label="Controls">
+    <div class="segmented" id="target" role="group" aria-label="Nutrient"></div>
+    <div class="segmented" id="mode" role="group" aria-label="Input"></div>
+    <label class="check"><input type="checkbox" id="tools"> With tools and web search</label>
+    <select id="version" aria-label="Version"></select>
+  </nav>
+
   <main class="wrap">
-    <section class="controls" aria-label="Controls">
-      <label>Version <select id="version"></select></label>
-      <label>Nutrient <select id="target"></select></label>
-      <div class="segmented" id="mode" role="group" aria-label="Input"></div>
-      <label>Rank by <select id="metric">
-        <option value="mae">Mean absolute error</option>
-        <option value="median_ae">Median absolute error</option>
-        <option value="abs_bias">Absolute bias</option>
-        <option value="within_tolerance">Within tolerance</option>
-        <option value="mape">Mean % error</option>
-        <option value="cost_usd">Cost per estimate</option>
-      </select></label>
-      <label>Tools <select id="tools">
-        <option value="all">All</option>
-        <option value="none">Model only</option>
-        <option value="with">With tools or search</option>
-      </select></label>
+    <section class="card">
+      <div class="card-head">
+        <h2 id="headline">Error</h2>
+        <p class="sub" id="headline-sub"></p>
+      </div>
+      <div id="chart-error" class="chart"></div>
     </section>
 
-    <section>
-      <h2 id="board-title">Leaderboard</h2>
-      <p class="note" id="board-note"></p>
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Bias</h2>
+          <p class="sub" id="bias-sub">Mean signed error. Right of zero: estimates too high.</p>
+        </div>
+        <div id="chart-bias" class="chart"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2>Error vs. cost</h2>
+          <p class="sub">Mean absolute error against cost per estimate. Bottom left is best.</p>
+        </div>
+        <div id="chart-cost" class="chart"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>All metrics</h2></div>
       <div class="table-wrap"><table id="board"></table></div>
     </section>
 
-    <section>
-      <h2>Meals</h2>
-      <p class="note">Truth and the mean estimate of one estimator for each meal, in the chosen nutrient and input.</p>
+    <details class="card">
+      <summary><h2>Meals</h2></summary>
       <label class="inline">Estimator <select id="meal-estimator"></select></label>
       <div class="table-wrap tall"><table id="meals"></table></div>
-    </section>
+    </details>
 
-    <section class="method">
-      <h2>Method</h2>
-      <h3>Meals and truth</h3>
-      <p>Every meal is weighed component by component before eating; carbohydrates (without fiber), fat and
-        protein come from the package label or a food composition table (BLS, USDA) per 100 g. Packaged food is
-        counted from its label. Some meals come from the person's diabetes diary, where an entry was marked as
-        weighed; those only know their carbohydrates. Energy is 4 × carbs + 9 × fat + 4 × protein; fat-protein
-        units (FPE) are (9 × fat + 4 × protein) / 100.</p>
-      <h3>Inputs</h3>
-      <p>The same inputs the app's meal agent gets: the photos, the short text as typed into the app, or both.
-        Every estimator gets the same instructions and answers in the same format: components with amounts and
-        nutrients, totals, and a range for the carbohydrates.</p>
-      <h3>Estimators</h3>
-      <p>A model, optionally with a lookup tool (USDA FoodData Central: nutrients per 100 g and typical portions
-        with gram weights) or the provider's web search. Baselines are estimates made elsewhere, such as what
-        the app's agent said when the meal was eaten (it saw the person's meal history as well).</p>
-      <h3>Metrics</h3>
-      <p>Each meal is estimated three times; the mean of the three is that meal's estimate, and the spread
-        between them shows consistency (carbs, standard deviation). MAE is the mean absolute error over meals
-        with a 95 % bootstrap interval: rows whose intervals overlap are not clearly different. Bias is the
-        mean signed error; a positive carbohydrate bias means too much insulin. Within tolerance counts meals
-        within ±10 g carbs, ±5 g fat or protein, ±100 kcal or ±0.5 FPE. Mean % error leaves out meals below
-        those amounts.</p>
-      <h3>Versions</h3>
-      <p>The benchmark grows with every meal. <em>latest</em> is the current state; numbered versions are
-        frozen snapshots of meals and results that stay as published, so a number can be cited.</p>
-      <h3>Limits</h3>
-      <p>One person's meals, mostly German home cooking and travel food, and few of them: read differences
-        smaller than the intervals as noise. Weighing has its own error of a few grams, and table values for
-        cooked dishes vary.</p>
-      <p class="note">Code, meals and raw answers: <a href="https://github.com/PhilippKuhnhardt/foodbench">github.com/PhilippKuhnhardt/foodbench</a>.</p>
-    </section>
+    <details class="card">
+      <summary><h2>Method</h2></summary>
+      <ul class="method">
+        <li>Truth: every component weighed; carbs (without fiber), fat and protein per 100 g from the label or BLS/USDA. Diary meals know carbs only.</li>
+        <li>Energy = 4 × carbs + 9 × fat + 4 × protein. FPE = (9 × fat + 4 × protein) / 100.</li>
+        <li>Inputs as in the diary app: photo, photo + short text, short text. Same instructions and answer format for every model.</li>
+        <li>Error bars: 95 % bootstrap interval over meals. Overlapping bars are not clearly different.</li>
+        <li>Within tolerance: ±10 g carbs, ±5 g fat or protein, ±100 kcal, ±0.5 FPE.</li>
+        <li>Versions: <em>latest</em> grows with every meal; v1, v2 … are frozen.</li>
+      </ul>
+      <p class="sub"><a href="https://github.com/PhilippKuhnhardt/foodbench">Code, meals and raw answers on GitHub</a></p>
+    </details>
   </main>
   <script src="app.js"></script>
 </body>

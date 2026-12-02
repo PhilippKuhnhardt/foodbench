@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     go.add_argument("--estimators", nargs="*", default=[], help="names from estimators.toml (default: all)")
     go.add_argument("--modes", nargs="*", default=list(MODES), choices=list(MODES))
     go.add_argument("--meals", nargs="*", default=[])
-    go.add_argument("--repeats", type=int, default=3)
+    go.add_argument("--repeats", type=int, default=1, help="estimates per meal and input (default 1)")
     go.add_argument("--workers", type=int, default=4)
     go.add_argument("--dry-run", action="store_true", help="only count what would be asked")
     go.set_defaults(func=cmd_run)
