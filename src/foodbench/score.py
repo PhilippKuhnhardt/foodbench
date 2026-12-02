@@ -4,7 +4,7 @@ Each meal counts once per estimator and mode: its repeats are averaged first (th
 the meal's error), and their spread is reported separately as consistency. The overall score ("all")
 pools every meal and mode the meal has inputs for, so a meal with a photo and a text counts three times.
 Only estimates for the meal's current inputs count; an error row counts as missing. A target is scored
-on the meals whose truth has it (diary imports know only carbohydrates)."""
+on the meals whose truth has it."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from foodbench.dataset import MACROS, MODES, TARGETS, Meal, derived
+from foodbench.dataset import MACROS, MODES, TARGETS, TRUTH_METHODS, Meal, derived
 from foodbench.run import read_rows
 
 # Per target: the tolerance counted as a hit and the truth below which percentage errors are left out
@@ -176,9 +176,7 @@ def snapshot(results: Path, meals: list[Meal], version: str) -> dict[str, Any]:
         "meals": {
             "count": len(meals),
             "with_photos": sum(1 for meal in meals if meal.photos),
-            "by_truth": {
-                method: sum(1 for m in meals if m.truth_method == method) for method in ("weighed", "label", "diary")
-            },
+            "by_truth": {method: sum(1 for m in meals if m.truth_method == method) for method in TRUTH_METHODS},
             "with_target": {target: sum(1 for m in meals if m.truth[target] is not None) for target in TARGETS},
         },
         "modes": {ALL: "all inputs", **MODES},

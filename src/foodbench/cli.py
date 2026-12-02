@@ -1,15 +1,14 @@
-"""foodbench command line: new, photos, check, import-diary, run, report, release."""
+"""foodbench command line: new, photos, check, run, report, release."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import date
 from pathlib import Path
 
-from foodbench import estimators, importer, photos, publish, run, score
+from foodbench import estimators, photos, publish, run, score
 from foodbench.dataset import MODES, TARGETS, DataError, load_meals
 
 ROOT = Path.cwd()
@@ -90,16 +89,6 @@ def cmd_check(_: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_import(args: argparse.Namespace) -> int:
-    base = args.url or os.environ.get(importer.ENV_URL)
-    if not base:
-        print(f"give --url or set {importer.ENV_URL}", file=sys.stderr)
-        return 1
-    added = importer.import_records(base, args.days, MEALS, args.certainty)
-    print("\n".join(added) or "nothing new")
-    return 0
-
-
 def cmd_run(args: argparse.Namespace) -> int:
     meals = _meals()
     if args.meals:
@@ -152,12 +141,6 @@ def main(argv: list[str] | None = None) -> int:
 
     check = commands.add_parser("check", help="validate meals, photos and estimators.toml")
     check.set_defaults(func=cmd_check)
-
-    imp = commands.add_parser("import-diary", help="import weighed entries from the app's read API")
-    imp.add_argument("--url", help=f"app base URL (or {importer.ENV_URL})")
-    imp.add_argument("--days", type=int, default=30)
-    imp.add_argument("--certainty", default="weighed", choices=["weighed", "known"])
-    imp.set_defaults(func=cmd_import)
 
     go = commands.add_parser("run", help="ask the estimators for every missing estimate, then report")
     go.add_argument("--estimators", nargs="*", default=[], help="names from estimators.toml (default: all)")

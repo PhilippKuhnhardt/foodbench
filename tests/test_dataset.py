@@ -20,10 +20,10 @@ class DatasetTest(unittest.TestCase):
         # 200 g spaghetti (60 g carbs, 2 g fat, 10 g protein) plus the sauce (8, 10, 12).
         self.assertEqual(loaded.truth, {"carbs": 68.0, "fat": 12.0, "protein": 22.0, "kcal": 468.0})
 
-    def test_unknown_fat_leaves_fat_energy_open(self) -> None:
-        truth = {"method": "diary", "items": [{"name": "Bar", "carbs_g": 20, "protein_g": 2}]}
-        loaded = load_meal(meal(self.root, "a", truth=truth))
-        self.assertEqual(loaded.truth, {"carbs": 20.0, "fat": None, "protein": 2.0, "kcal": None})
+    def test_an_item_needs_all_three_macros(self) -> None:
+        truth = {"method": "label", "items": [{"name": "Bar", "carbs_g": 20, "protein_g": 2}]}
+        with self.assertRaises(DataError):
+            load_meal(meal(self.root, "a", truth=truth))
 
     def test_modes_follow_the_inputs(self) -> None:
         loaded = load_meal(meal(self.root, "a", inputs={"photos": ["photo-1.jpg"], "text": ""}))

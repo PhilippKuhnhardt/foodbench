@@ -22,18 +22,16 @@ MAX_OUTPUT_TOKENS = 4000
 PROVIDERS = ("anthropic", "openai", "openrouter")
 KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
 
-INSTRUCTIONS = """You estimate the nutrients of a meal for a person with type 1 diabetes who doses \
-insulin by it: the carbohydrates for the meal dose, fat and protein for a later surcharge. You get photos \
-of the meal, a short description, or both; descriptions are often in German.
+INSTRUCTIONS = """You estimate the nutrients of a meal. You get photos of the meal, a short \
+description, or both; descriptions are often in German.
 
 Estimate, in grams, the available carbohydrates (total carbohydrates minus fiber), the fat and the \
 protein of everything that is eaten. Split the meal into its components, estimate each component's amount \
-and its nutrients, and add them up. Give your best single estimate and an honest range for the \
-carbohydrates.
+and its nutrients, and add them up. Give your best single estimate.
 
 Answer with one JSON object and nothing else:
 {"items": [{"name": "...", "amount": "...", "carbs_g": 0, "fat_g": 0, "protein_g": 0}], \
-"carbs_g": 0, "carbs_low_g": 0, "carbs_high_g": 0, "fat_g": 0, "protein_g": 0}"""
+"carbs_g": 0, "fat_g": 0, "protein_g": 0}"""
 
 
 class EstimateError(RuntimeError):
@@ -52,7 +50,7 @@ class Estimator:
     price_output: float | None = None
 
     def estimate(self, meal: Meal, mode: str) -> dict[str, Any]:
-        """One estimate: {carbs_g, carbs_low_g, carbs_high_g, fat_g, protein_g, items, usage, tool_calls, seconds}."""
+        """One estimate: {carbs_g, fat_g, protein_g, items, usage, tool_calls, seconds}."""
         text, images = prompt(meal, mode)
         started = time.monotonic()
         call = {"anthropic": _anthropic, "openai": _openai, "openrouter": _openrouter}[self.provider]
@@ -68,8 +66,6 @@ class Estimator:
             ) / 1_000_000
         return {
             "carbs_g": float(carbs),
-            "carbs_low_g": _float(data.get("carbs_low_g")),
-            "carbs_high_g": _float(data.get("carbs_high_g")),
             "fat_g": _float(data.get("fat_g")),
             "protein_g": _float(data.get("protein_g")),
             "items": data.get("items") if isinstance(data.get("items"), list) else [],

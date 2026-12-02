@@ -25,10 +25,8 @@ class Fixed(Estimator):
         carbs = meal.carbs_g + offset
         return {
             "carbs_g": carbs,
-            "carbs_low_g": carbs - 5,
-            "carbs_high_g": carbs + 5,
-            "fat_g": (meal.truth["fat"] or 10) + offset,
-            "protein_g": (meal.truth["protein"] or 10) + offset,
+            "fat_g": (meal.truth["fat"] or 0) + offset,
+            "protein_g": (meal.truth["protein"] or 0) + offset,
             "items": [],
             "usage": {"input_tokens": 10, "output_tokens": 5, "cost_usd": 0.01},
             "tool_calls": [],
@@ -45,7 +43,7 @@ class RunAndScoreTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         meal(self.root / "meals", "a")  # 68 g carbs, 12 g fat, 22 g protein, text only
-        bar = {"method": "diary", "items": [{"name": "Bar", "carbs_g": 20}]}
+        bar = {"method": "label", "items": [{"name": "Bar", "carbs_g": 20, "fat_g": 3, "protein_g": 2}]}
         meal(self.root / "meals", "b", truth=bar)
         self.meals = load_meals(self.root / "meals")
         self.results = self.root / "results"
@@ -75,7 +73,7 @@ class RunAndScoreTest(unittest.TestCase):
         self.assertEqual(carbs["mape"], round((6 / 68 + 6 / 20) / 2 * 100, 1))
         self.assertEqual(carbs["spread"], 2.8)
         fat = scores[("fixed", "fat")]
-        self.assertEqual((fat["meals"], fat["mae"]), (1, 6.0))  # b knows no fat
+        self.assertEqual((fat["meals"], fat["mae"]), (2, 6.0))
         self.assertEqual(scores[("fixed", "kcal")]["mae"], 6 * 17)
 
     def test_overall_pools_every_input_a_meal_has(self) -> None:

@@ -6,7 +6,7 @@
 #
 # Every model runs without tools; the tool variants run on one model per vendor to keep the bill small.
 
-# OpenAI. gpt-6.2-sol is what the app's meal agent uses today.
+# OpenAI.
 [[estimator]]
 name = "gpt-6.2-sol"
 provider = "openai"

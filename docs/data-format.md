@@ -5,10 +5,10 @@
 1. Start the folder: `uv run foodbench new <short-name>`.
 2. Weigh every component, as it is eaten (pasta cooked, bread as sliced, sauce, oil and cheese too, since
    fat and protein count). Tare the plate, add one component at a time and note each weight.
-3. Photograph the full plate before eating, as you would for the app. Put the files into the folder in
+3. Photograph the full plate before eating, as anyone would for a quick estimate. Put the files into the folder in
    the order they should be shown (HEIC, PNG or JPEG; `foodbench photos` converts them).
-4. Write `text` exactly as you would type it into the app without thinking long ("Spaghetti Bolognese,
-   großer Teller").
+4. Write `text` as a short description, the way you would describe the meal in passing ("Spaghetti
+   Bolognese, großer Teller").
 5. Look up carbohydrates (without fiber), fat and protein per 100 g for each component: the package
    label first, otherwise BLS 4.0 or USDA, and name the source.
 6. Leave out what was not eaten: weigh leftovers and subtract them.
@@ -39,15 +39,11 @@
 ```
 
 - `id` equals the folder name.
-- `truth.method`: `weighed` (components weighed, values per 100 g looked up), `label` (packaged food
-  counted from the label) or `diary` (imported from the app's diary, where the entry was marked as
-  weighed; those know only their carbohydrates).
-- Each item gives `weight_g` with `per_100g` (`carbs` required, `fat` and `protein` where known), or
-  fixed grams `carbs_g` (with `fat_g`, `protein_g` where known). A nutrient counts as known for the meal
-  only when every item has it; energy needs all three.
-- `inputs.photos` is written by `foodbench photos`. `text_source` (import only) says whether the text is
-  the user's own words (`user`) or the description the app's agent saved after estimating
-  (`app_description`), which can contain more than the user said.
+- `truth.method`: `weighed` (components weighed, values per 100 g looked up) or `label` (packaged food
+  counted from the label).
+- Each item gives `weight_g` with `per_100g` (`carbs`, `fat`, `protein`), or fixed grams `carbs_g`,
+  `fat_g`, `protein_g`. Energy follows from them.
+- `inputs.photos` is written by `foodbench photos`.
 
 Changing a text or photo invalidates that meal's stored estimates; changing only the truth re-scores
 them without new calls.

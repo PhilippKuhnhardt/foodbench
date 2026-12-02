@@ -1,8 +1,7 @@
 """Meals with known nutrients, one folder each under data/meals/<id>/.
 
-meal.json holds the truth (weighed items with nutrients per 100 g, or fixed amounts), the inputs an
-estimator may see (photos and the short text as typed in the app) and, for meals imported from the app,
-what its meal agent said back then. See docs/data-format.md."""
+meal.json holds the truth (weighed items with nutrients per 100 g, or fixed amounts) and the inputs an
+estimator may see (photos and a short description). See docs/data-format.md."""
 
 from __future__ import annotations
 
@@ -12,8 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-# What an estimator is shown; the same inputs the app's meal agent gets. A mode is skipped for a meal
-# that lacks its inputs.
+# What an estimator is shown. A mode is skipped for a meal that lacks its inputs.
 MODES = {
     "photo": "photo only",
     "photo_text": "photo and short text",
@@ -28,7 +26,7 @@ TARGETS = {
     "protein": "protein (g)",
     "kcal": "energy (kcal)",
 }
-TRUTH_METHODS = ("weighed", "label", "diary")
+TRUTH_METHODS = ("weighed", "label")
 PHOTO_SUFFIXES = (".jpg", ".jpeg")
 
 
@@ -118,16 +116,16 @@ def _item(raw: Any, where: str) -> Item:
         if any(f"{macro}_g" in raw for macro in MACROS):
             raise DataError(f"{where}: give per_100g with weight_g, or fixed grams, not both")
         per_100 = raw["per_100g"]
-        if not isinstance(per_100, dict) or "carbs" not in per_100:
-            raise DataError(f"{where}: per_100g needs at least carbs")
+        if not isinstance(per_100, dict) or any(m not in per_100 for m in MACROS):
+            raise DataError(f"{where}: per_100g needs carbs, fat and protein")
         weight = _number(raw.get("weight_g"), f"{where} weight_g")
-        values = {m: _number(per_100[m], f"{where} per_100g.{m}", 100) if m in per_100 else None for m in MACROS}
+        values = {m: _number(per_100[m], f"{where} per_100g.{m}", 100) for m in MACROS}
         if sum(v or 0 for v in values.values()) > 100:
             raise DataError(f"{where}: per_100g adds up to more than 100 g")
-        return Item(name, {m: None if v is None else weight * v / 100 for m, v in values.items()}, weight, source)
-    if "carbs_g" not in raw:
-        raise DataError(f"{where}: needs carbs_g (with fat_g, protein_g where known), or weight_g with per_100g")
-    grams = {m: _number(raw[f"{m}_g"], f"{where} {m}_g") if f"{m}_g" in raw else None for m in MACROS}
+        return Item(name, {m: weight * v / 100 for m, v in values.items()}, weight, source)
+    if any(f"{m}_g" not in raw for m in MACROS):
+        raise DataError(f"{where}: needs carbs_g, fat_g and protein_g, or weight_g with per_100g")
+    grams: dict[str, float | None] = {m: _number(raw[f"{m}_g"], f"{where} {m}_g") for m in MACROS}
     return Item(name, grams, None, source)
 
 
