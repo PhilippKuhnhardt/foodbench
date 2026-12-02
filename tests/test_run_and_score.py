@@ -83,6 +83,16 @@ class RunAndScoreTest(unittest.TestCase):
         self.assertEqual((baseline["meals"], baseline["bias"]), (1, 5.0))
         self.assertNotIn(("baseline:app", "fat"), scores)
 
+    def test_overall_pools_every_input_a_meal_has(self) -> None:
+        meal(self.root / "photo", "p", inputs={"photos": ["photo-1.jpg"], "text": "Pasta"})
+        meals = load_meals(self.root / "photo")
+        run.run(Fixed([4.0]), meals, ["photo", "text"], 1, self.results, 1, quiet)
+        data = score.snapshot(self.results, meals, "latest")
+        overall = next(s for s in data["scores"] if s["mode"] == "all" and s["target"] == "carbs")
+        self.assertEqual((overall["meals"], overall["estimates"], overall["missing"]), (1, 2, 1))
+        self.assertEqual((overall["mae"], overall["bias"]), (4.0, 4.0))
+        self.assertEqual(list(data["modes"]), ["all", "photo", "photo_text", "text"])
+
     def test_changed_inputs_drop_old_results(self) -> None:
         run.run(Fixed([0.0]), self.meals, ["text"], 1, self.results, 1, quiet)
         self.meals[0].text = "something else"

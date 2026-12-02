@@ -1,12 +1,12 @@
 # foodbench
 
 How well do language models estimate the carbohydrates, fat and protein of a meal from a photo or a
-short text, and do lookup tools help? foodbench measures it on weighed meals of one person with type 1
-diabetes, with the same inputs their diabetes diary app gives its meal agent. It is public so the method
-and the numbers can be checked; it is not a general food benchmark.
+short text, and do lookup tools help? foodbench is a private benchmark: weighed meals of one person, with
+the same inputs their diary app gives its meal agent. It is public so the method and the numbers can be
+checked; it is not a general food benchmark.
 
-**Dashboard:** https://philippkuhnhardt.github.io/foodbench/ (leaderboard per nutrient and input, every
-meal, method).
+**Dashboard:** https://philippkuhnhardt.github.io/foodbench/ (ranking per nutrient, details per input,
+every meal, method).
 
 ## What is compared
 
@@ -15,8 +15,8 @@ meal, method).
   100 g and typical portions with gram weights) or the provider's web search. New tools go into
   `src/foodbench/tools.py`; food recognition APIs can be added the same way.
 - **Inputs**: `photo`, `photo_text` and `text`, the short text as typed into the app.
-- **Nutrients**: carbohydrates, fat, protein, energy (4 × carbs + 9 × fat + 4 × protein) and fat-protein
-  units (FPE = (9 × fat + 4 × protein) / 100). The dashboard ranks by any of them.
+- **Nutrients**: carbohydrates, fat, protein and energy (4 × carbs + 9 × fat + 4 × protein). The dashboard
+  ranks by any of them.
 - **Baselines**: estimates made elsewhere, such as what the app's agent said when the meal was eaten.
 
 Every estimator gets the same instructions and answers the same JSON, so two rows differ only by what
@@ -25,11 +25,12 @@ their config names.
 ## Metrics
 
 Each meal is estimated once per estimator and input, as most model benchmarks do (`--repeats` asks more
-often; the mean is then the meal's estimate and the spread between repeats is shown). Per nutrient: mean absolute error (MAE) with a 95 % bootstrap
-interval, median absolute error, bias (positive carbs = too much insulin), share within a tolerance
-(±10 g carbs, ±5 g fat or protein, ±100 kcal, ±0.5 FPE), mean percentage error, and for carbs how
-often the truth lies in the model's own range; plus cost and time per estimate. A nutrient is scored
-on the meals whose truth knows it.
+often; the mean is then the meal's estimate and the spread between repeats is shown). The ranking pools
+all inputs: the mean absolute error (MAE) over every meal and every input it has. The details add, per
+nutrient, a 95 % bootstrap interval, the MAE per input, median absolute error, bias (positive = too
+high), the share within a tolerance (±10 g carbs, ±5 g fat or protein, ±100 kcal), mean percentage
+error, for carbs how often the truth lies in the model's own range, and cost and time per estimate. A
+nutrient is scored on the meals whose truth knows it.
 
 ## Versions
 

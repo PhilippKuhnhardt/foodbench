@@ -19,16 +19,14 @@ MODES = {
     "photo_text": "photo and short text",
     "text": "short text only",
 }
-# Macronutrients given per item (grams). Energy and fat-protein units follow from them.
+# Macronutrients given per item (grams). Energy follows from them.
 MACROS = ("carbs", "fat", "protein")
-# What is scored. kcal = 4 x carbs + 9 x fat + 4 x protein (Atwater, fiber and alcohol left out);
-# FPE (fat-protein units) = (9 x fat + 4 x protein) / 100, as the app's calculated surcharge uses them.
+# What is scored. kcal = 4 x carbs + 9 x fat + 4 x protein (Atwater, fiber and alcohol left out).
 TARGETS = {
     "carbs": "carbohydrates (g)",
     "fat": "fat (g)",
     "protein": "protein (g)",
     "kcal": "energy (kcal)",
-    "fpe": "fat-protein units (FPE)",
 }
 TRUTH_METHODS = ("weighed", "label", "diary")
 PHOTO_SUFFIXES = (".jpg", ".jpeg")
@@ -39,15 +37,15 @@ class DataError(ValueError):
 
 
 def derived(values: dict[str, float | None]) -> dict[str, float | None]:
-    """All targets from the three macros; kcal and FPE only when every macro they need is known."""
+    """All targets from the three macros; kcal only when all three are known."""
     carbs, fat, protein = values.get("carbs"), values.get("fat"), values.get("protein")
-    fat_protein = None if fat is None or protein is None else 9 * fat + 4 * protein
     return {
         "carbs": carbs,
         "fat": fat,
         "protein": protein,
-        "kcal": None if carbs is None or fat_protein is None else round(4 * carbs + fat_protein, 1),
-        "fpe": None if fat_protein is None else round(fat_protein / 100, 2),
+        "kcal": None
+        if carbs is None or fat is None or protein is None
+        else round(4 * carbs + 9 * fat + 4 * protein, 1),
     }
 
 

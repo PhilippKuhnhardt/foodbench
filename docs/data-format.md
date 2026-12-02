@@ -45,7 +45,7 @@
   weighed; those know only their carbohydrates).
 - Each item gives `weight_g` with `per_100g` (`carbs` required, `fat` and `protein` where known), or
   fixed grams `carbs_g` (with `fat_g`, `protein_g` where known). A nutrient counts as known for the meal
-  only when every item has it; energy and FPE need all three.
+  only when every item has it; energy needs all three.
 - `inputs.photos` is written by `foodbench photos`. `text_source` (import only) says whether the text is
   the user's own words (`user`) or the description the app's agent saved after estimating
   (`app_description`), which can contain more than the user said.

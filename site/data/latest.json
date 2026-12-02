@@ -13,11 +13,11 @@
    "carbs": 0,
    "fat": 0,
    "protein": 0,
-   "kcal": 0,
-   "fpe": 0
+   "kcal": 0
   }
  },
  "modes": {
+  "all": "all inputs",
   "photo": "photo only",
   "photo_text": "photo and short text",
   "text": "short text only"
@@ -38,10 +38,6 @@
   "kcal": {
    "label": "energy (kcal)",
    "tolerance": 100.0
-  },
-  "fpe": {
-   "label": "fat-protein units (FPE)",
-   "tolerance": 0.5
   }
  },
  "estimators": [],

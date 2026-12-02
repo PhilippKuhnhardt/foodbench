@@ -1,9 +1,10 @@
-"""Scoring: how far each estimator lands from the truth, per input mode and nutrient (target).
+"""Scoring: how far each estimator lands from the truth, per nutrient (target), overall and per input mode.
 
 Each meal counts once per estimator and mode: its repeats are averaged first (the error of that mean is
-the meal's error), and their spread is reported separately as consistency. Only estimates for the meal's
-current inputs count; an error row counts as missing. A target is scored on the meals whose truth has it
-(diary imports know only carbohydrates)."""
+the meal's error), and their spread is reported separately as consistency. The overall score ("all")
+pools every meal and mode the meal has inputs for, so a meal with a photo and a text counts three times.
+Only estimates for the meal's current inputs count; an error row counts as missing. A target is scored
+on the meals whose truth has it (diary imports know only carbohydrates)."""
 
 from __future__ import annotations
 
@@ -19,8 +20,9 @@ from foodbench.run import read_rows
 
 # Per target: the tolerance counted as a hit and the truth below which percentage errors are left out
 # (2 g off a 3 g snack is not 67 % wrong).
-TOLERANCE = {"carbs": 10.0, "fat": 5.0, "protein": 5.0, "kcal": 100.0, "fpe": 0.5}
-PERCENT_FROM = {"carbs": 10.0, "fat": 5.0, "protein": 5.0, "kcal": 100.0, "fpe": 0.5}
+TOLERANCE = {"carbs": 10.0, "fat": 5.0, "protein": 5.0, "kcal": 100.0}
+PERCENT_FROM = {"carbs": 10.0, "fat": 5.0, "protein": 5.0, "kcal": 100.0}
+ALL = "all"
 BOOTSTRAP = 1000
 
 
@@ -46,17 +48,13 @@ def mae_interval(errors: list[float], seed: int = 1) -> tuple[float, float] | No
     return means[int(0.025 * BOOTSTRAP)], means[int(0.975 * BOOTSTRAP) - 1]
 
 
-def group(rows: list[dict[str, Any]], meals: list[Meal], mode: str) -> dict[str, list[dict[str, Any]]]:
-    """The good rows of one mode per meal, for the meals' current inputs."""
+def group(rows: list[dict[str, Any]], meals: list[Meal]) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """The good rows per (meal, mode), for the meals' current inputs."""
     current = {meal.id: meal.fingerprint() for meal in meals}
-    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
-        if (
-            row.get("mode") == mode
-            and not row.get("error")
-            and current.get(row.get("meal_id", "")) == row.get("meal_fingerprint")
-        ):
-            grouped[row["meal_id"]].append(row)
+        if not row.get("error") and current.get(row.get("meal_id", "")) == row.get("meal_fingerprint"):
+            grouped[(row["meal_id"], row.get("mode", ""))].append(row)
     return grouped
 
 
@@ -70,12 +68,14 @@ def mean_estimates(good: list[dict[str, Any]]) -> dict[str, float | None]:
 
 
 def score_mode(rows: list[dict[str, Any]], meals: list[Meal], estimator: str, mode: str) -> list[dict[str, Any]]:
-    """One score per target with at least one scored meal, plus the mode's shared columns."""
-    grouped = group(rows, meals, mode)
-    eligible = [meal for meal in meals if meal.has_inputs(mode)]
+    """One score per target with at least one scored meal, plus the mode's shared columns. Mode `all`
+    pools every (meal, mode) pair the meal has inputs for."""
+    grouped = group(rows, meals)
+    modes = list(MODES) if mode == ALL else [mode]
+    pairs = [(meal, m) for meal in meals for m in modes if meal.has_inputs(m)]
     spreads, ranges, costs, seconds = [], [], [], []
-    for meal in eligible:
-        good = grouped.get(meal.id, [])
+    for meal, m in pairs:
+        good = grouped.get((meal.id, m), [])
         carbs = [row["carbs_g"] for row in good]
         if len(carbs) > 1:
             spreads.append(statistics.stdev(carbs))
@@ -94,15 +94,16 @@ def score_mode(rows: list[dict[str, Any]], meals: list[Meal], estimator: str, mo
     }
     scores = []
     for target in TARGETS:
-        with_truth = [meal for meal in eligible if meal.truth[target] is not None]
-        errors, percents, hits = [], [], []
-        for meal in with_truth:
+        with_truth = [(meal, m) for meal, m in pairs if meal.truth[target] is not None]
+        errors, percents, hits, scored = [], [], [], set()
+        for meal, m in with_truth:
             truth = meal.truth[target]
-            estimate = mean_estimates(grouped.get(meal.id, []))[target]
+            estimate = mean_estimates(grouped.get((meal.id, m), []))[target]
             if truth is None or estimate is None:
                 continue
             error = estimate - truth
             errors.append(error)
+            scored.add(meal.id)
             hits.append(float(abs(error) <= TOLERANCE[target]))
             if truth >= PERCENT_FROM[target]:
                 percents.append(abs(error) / truth * 100)
@@ -114,7 +115,8 @@ def score_mode(rows: list[dict[str, Any]], meals: list[Meal], estimator: str, mo
                 "estimator": estimator,
                 "mode": mode,
                 "target": target,
-                "meals": len(errors),
+                "meals": len(scored),
+                "estimates": len(errors),
                 "missing": len(with_truth) - len(errors),
                 "mae": _round(statistics.fmean(abs(e) for e in errors)),
                 "mae_ci": None if interval is None else [_round(interval[0]), _round(interval[1])],
@@ -188,9 +190,10 @@ def snapshot(results: Path, meals: list[Meal], version: str) -> dict[str, Any]:
                 "web_search": bool(first.get("web_search")),
             }
         )
-        for mode in MODES:
+        for mode in [ALL, *MODES]:
             scores += score_mode(rows, meals, name, mode)
-            for meal_id, good in group(rows, meals, mode).items():
+        for (meal_id, mode), good in group(rows, meals).items():
+            if meal_id in detail and mode in MODES:
                 values = {target: _round(value) for target, value in mean_estimates(good).items()}
                 detail[meal_id]["estimates"].setdefault(name, {})[mode] = values
     return {
@@ -204,7 +207,7 @@ def snapshot(results: Path, meals: list[Meal], version: str) -> dict[str, Any]:
             },
             "with_target": {target: sum(1 for m in meals if m.truth[target] is not None) for target in TARGETS},
         },
-        "modes": MODES,
+        "modes": {ALL: "all inputs", **MODES},
         "targets": {target: {"label": label, "tolerance": TOLERANCE[target]} for target, label in TARGETS.items()},
         "estimators": sorted(estimators, key=lambda e: e["name"]),
         "scores": scores,
