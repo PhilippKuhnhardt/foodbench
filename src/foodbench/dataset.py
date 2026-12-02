@@ -67,7 +67,6 @@ class Meal:
     photos: list[Path]
     text: str
     tags: list[str] = field(default_factory=list)
-    baselines: dict[str, dict[str, float | None]] = field(default_factory=dict)
 
     @property
     def truth(self) -> dict[str, float | None]:
@@ -159,13 +158,6 @@ def load_meal(folder: Path) -> Meal:
     text = str(inputs.get("text") or "").strip()
     if not (photos or text):
         raise DataError(f"{where}: inputs need photos or a text")
-    baselines = {}
-    for name, value in (raw.get("baselines") or {}).items():
-        given = value if isinstance(value, dict) else {"carbs_g": value}
-        grams = {
-            m: _number(given[f"{m}_g"], f"{where} baselines.{name}") if f"{m}_g" in given else None for m in MACROS
-        }
-        baselines[str(name)] = derived(grams)
     return Meal(
         id=folder.name,
         folder=folder,
@@ -175,7 +167,6 @@ def load_meal(folder: Path) -> Meal:
         photos=photos,
         text=text,
         tags=[str(tag) for tag in raw.get("tags") or []],
-        baselines=baselines,
     )
 
 

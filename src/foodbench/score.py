@@ -73,16 +73,13 @@ def score_mode(rows: list[dict[str, Any]], meals: list[Meal], estimator: str, mo
     grouped = group(rows, meals)
     modes = list(MODES) if mode == ALL else [mode]
     pairs = [(meal, m) for meal in meals for m in modes if meal.has_inputs(m)]
-    spreads, ranges, costs, seconds = [], [], [], []
+    spreads, costs, seconds = [], [], []
     for meal, m in pairs:
         good = grouped.get((meal.id, m), [])
         carbs = [row["carbs_g"] for row in good]
         if len(carbs) > 1:
             spreads.append(statistics.stdev(carbs))
         for row in good:
-            low, high = row.get("carbs_low_g"), row.get("carbs_high_g")
-            if low is not None and high is not None:
-                ranges.append(float(low <= meal.carbs_g <= high))
             if (row.get("usage") or {}).get("cost_usd") is not None:
                 costs.append(row["usage"]["cost_usd"])
             if row.get("seconds") is not None:
@@ -124,47 +121,24 @@ def score_mode(rows: list[dict[str, Any]], meals: list[Meal], estimator: str, mo
                 "bias": _round(statistics.fmean(errors)),
                 "mape": _round(_mean(percents), 1),
                 "within_tolerance": _round(_mean(hits), 3),
-                "in_range": _round(_mean(ranges), 3) if target == "carbs" else None,
                 **shared,
             }
         )
     return scores
 
 
-def baseline_rows(meals: list[Meal]) -> dict[str, list[dict[str, Any]]]:
-    """Estimates made elsewhere (meal.json `baselines`, e.g. the app's agent), shaped like estimator rows."""
-    rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for meal in meals:
-        for name, values in meal.baselines.items():
-            for mode in MODES:
-                if meal.has_inputs(mode):
-                    rows[f"baseline:{name}"].append(
-                        {
-                            "estimator": f"baseline:{name}",
-                            "provider": "baseline",
-                            "model": name,
-                            "meal_id": meal.id,
-                            "meal_fingerprint": meal.fingerprint(),
-                            "mode": mode,
-                            "repeat": 0,
-                            **{f"{macro}_g": values[macro] for macro in MACROS},
-                        }
-                    )
-    return rows
-
-
-def sources(results: Path, meals: list[Meal]) -> dict[str, list[dict[str, Any]]]:
+def sources(results: Path) -> dict[str, list[dict[str, Any]]]:
     found: dict[str, list[dict[str, Any]]] = {}
     for path in sorted((results / "raw").glob("*.jsonl")):
         rows = read_rows(path)
         if rows:
             found[rows[0]["estimator"]] = rows
-    return found | baseline_rows(meals)
+    return found
 
 
 def snapshot(results: Path, meals: list[Meal], version: str) -> dict[str, Any]:
     """Everything the dashboard shows for one version: meals, estimators, scores and per-meal estimates."""
-    rows_by_estimator = sources(results, meals)
+    rows_by_estimator = sources(results)
     estimators, scores = [], []
     detail: dict[str, dict[str, Any]] = {
         meal.id: {

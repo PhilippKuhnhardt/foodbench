@@ -46,7 +46,7 @@ class RunAndScoreTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         meal(self.root / "meals", "a")  # 68 g carbs, 12 g fat, 22 g protein, text only
         bar = {"method": "diary", "items": [{"name": "Bar", "carbs_g": 20}]}
-        meal(self.root / "meals", "b", truth=bar, baselines={"app": {"carbs_g": 25, "fat_g": 3}})
+        meal(self.root / "meals", "b", truth=bar)
         self.meals = load_meals(self.root / "meals")
         self.results = self.root / "results"
 
@@ -74,14 +74,9 @@ class RunAndScoreTest(unittest.TestCase):
         self.assertEqual(carbs["within_tolerance"], 1.0)
         self.assertEqual(carbs["mape"], round((6 / 68 + 6 / 20) / 2 * 100, 1))
         self.assertEqual(carbs["spread"], 2.8)
-        self.assertEqual(carbs["in_range"], 0.5)  # ±5 around -4 holds the truth, around -8 not
         fat = scores[("fixed", "fat")]
         self.assertEqual((fat["meals"], fat["mae"]), (1, 6.0))  # b knows no fat
         self.assertEqual(scores[("fixed", "kcal")]["mae"], 6 * 17)
-        self.assertIsNone(scores[("fixed", "fat")]["in_range"])
-        baseline = scores[("baseline:app", "carbs")]
-        self.assertEqual((baseline["meals"], baseline["bias"]), (1, 5.0))
-        self.assertNotIn(("baseline:app", "fat"), scores)
 
     def test_overall_pools_every_input_a_meal_has(self) -> None:
         meal(self.root / "photo", "p", inputs={"photos": ["photo-1.jpg"], "text": "Pasta"})

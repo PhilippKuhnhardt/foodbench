@@ -17,7 +17,6 @@ every meal, method).
 - **Inputs**: `photo`, `photo_text` and `text`, the short text as typed into the app.
 - **Nutrients**: carbohydrates, fat, protein and energy (4 × carbs + 9 × fat + 4 × protein). The dashboard
   ranks by any of them.
-- **Baselines**: estimates made elsewhere, such as what the app's agent said when the meal was eaten.
 
 Every estimator gets the same instructions and answers the same JSON, so two rows differ only by what
 their config names.
@@ -29,8 +28,7 @@ often; the mean is then the meal's estimate and the spread between repeats is sh
 all inputs: the mean absolute error (MAE) over every meal and every input it has. The details add, per
 nutrient, a 95 % bootstrap interval, the MAE per input, median absolute error, bias (positive = too
 high), the share within a tolerance (±10 g carbs, ±5 g fat or protein, ±100 kcal), mean percentage
-error, for carbs how often the truth lies in the model's own range, and cost and time per estimate. A
-nutrient is scored on the meals whose truth knows it.
+error, and cost and time per estimate. A nutrient is scored on the meals whose truth knows it.
 
 ## Versions
 

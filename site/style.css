@@ -10,7 +10,6 @@
   --anthropic: light-dark(#c0643a, #e59a72);
   --google: light-dark(#3f6fc4, #86a9ea);
   --other: light-dark(#8a6bbf, #b8a0e3);
-  --baseline: light-dark(#9a9c96, #6f726b);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 15px;
   line-height: 1.45;
@@ -64,7 +63,6 @@ details[open] > summary { margin-bottom: 12px; }
 .anthropic { --c: var(--anthropic); }
 .google { --c: var(--google); }
 .other { --c: var(--other); }
-.baseline { --c: var(--baseline); }
 .fill { background: var(--c); }
 
 .table-wrap { overflow-x: auto; }

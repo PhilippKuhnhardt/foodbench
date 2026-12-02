@@ -34,8 +34,7 @@
     "photos": ["photo-1.jpg", "photo-2.jpg"],
     "text": "Spaghetti Bolognese, großer Teller, ein Glas Apfelsaft"
   },
-  "tags": ["home", "pasta"],
-  "baselines": {"app": {"carbs_g": 85, "fat_g": 14, "protein_g": 25}}
+  "tags": ["home", "pasta"]
 }
 ```
 
@@ -49,7 +48,6 @@
 - `inputs.photos` is written by `foodbench photos`. `text_source` (import only) says whether the text is
   the user's own words (`user`) or the description the app's agent saved after estimating
   (`app_description`), which can contain more than the user said.
-- `baselines`: estimates made elsewhere, scored like an estimator (`baseline:<name>`).
 
 Changing a text or photo invalidates that meal's stored estimates; changing only the truth re-scores
 them without new calls.

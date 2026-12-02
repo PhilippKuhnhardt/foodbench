@@ -56,7 +56,7 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(data["id"], "diary-2026-11-24-7bd246cf")
         self.assertEqual(data["truth"]["items"][0]["carbs_g"], 11.0)
         self.assertEqual(data["inputs"]["text_source"], "app_description")
-        self.assertEqual(data["baselines"], {"app": {"carbs_g": 11.0, "fat_g": 4.6}})
+        self.assertNotIn("baselines", data)
         self.assertNotIn("Büro", str(data))
         self.assertNotIn("12:31", str(data))
 

@@ -2,11 +2,11 @@
 // and tables for the chosen nutrient. The ranking pools all inputs; the details split them. No build step,
 // no libraries.
 
-const state = { data: null, version: "latest", target: "carbs", tools: false, estimator: "", mealMode: "photo_text" };
-const UNITS = { carbs: "g", fat: "g", protein: "g", kcal: "kcal" };
-const TARGET_NAMES = { carbs: "Carbs", fat: "Fat", protein: "Protein", kcal: "Energy" };
+const state = { data: null, version: "latest", target: "kcal", tools: false, estimator: "", mealMode: "photo_text" };
+const UNITS = { kcal: "kcal", carbs: "g", fat: "g", protein: "g" };
+const TARGET_NAMES = { kcal: "Energy", carbs: "Carbs", fat: "Fat", protein: "Protein" };
 const MODE_NAMES = { photo: "Photo", photo_text: "Photo + text", text: "Text" };
-const VENDORS = { openai: "OpenAI", anthropic: "Anthropic", google: "Google", other: "Other", baseline: "Baseline" };
+const VENDORS = { openai: "OpenAI", anthropic: "Anthropic", google: "Google", other: "Other" };
 const $ = (id) => document.getElementById(id);
 
 function el(tag, attrs = {}, ...children) {
@@ -23,8 +23,12 @@ function el(tag, attrs = {}, ...children) {
 }
 
 const digits = (target) => (target === "kcal" ? 0 : 1);
-const fmt = (value, target, sign = false) =>
-  value === null || value === undefined ? "–" : `${sign && value > 0 ? "+" : ""}${value.toFixed(digits(target))}`;
+function fmt(value, target, sign = false) {
+  if (value === null || value === undefined) return "–";
+  const text = Math.abs(value).toFixed(digits(target));
+  if (Number(text) === 0) return text;
+  return `${value < 0 ? "−" : sign ? "+" : ""}${text}`;
+}
 const pct = (value) => (value === null || value === undefined ? "–" : `${Math.round(value * 100)} %`);
 
 async function load(path) {
@@ -51,7 +55,6 @@ function info(name) {
 }
 
 function vendor(entry) {
-  if (entry.provider === "baseline") return "baseline";
   if (entry.provider === "openai" || entry.model.startsWith("openai/")) return "openai";
   if (entry.provider === "anthropic" || entry.model.startsWith("anthropic/")) return "anthropic";
   if (entry.model.startsWith("google/") || entry.model.startsWith("gemini")) return "google";
@@ -83,7 +86,7 @@ function drawError(list) {
   const name = TARGET_NAMES[state.target].toLowerCase();
   $("headline").textContent = `${TARGET_NAMES[state.target]}: average error (${unit})`;
   $("headline-sub").textContent =
-    `How far the estimate lands from the weighed ${name}, on average over ` +
+    `How far the estimated ${name} lands from the truth, on average over ` +
     `${state.data.meals.with_target[state.target] ?? 0} meals and all inputs (photo, photo + text, text). Lower is better.`;
   if (!list.length) return empty($("chart-error"), "No results for this choice yet.");
   const scale = Math.max(...list.map((s) => s.mae)) * 1.15 || 1;
@@ -156,7 +159,6 @@ function drawTable(list) {
       el("th", {}, "Median"),
       el("th", {}, `Within ±${tolerance}`),
       el("th", {}, "Error %"),
-      state.target === "carbs" ? el("th", {}, "In own range") : null,
       spread ? el("th", {}, "Spread") : null,
       el("th", {}, "Meals"),
       el("th", {}, "$ / estimate"),
@@ -171,7 +173,7 @@ function drawTable(list) {
       return el(
         "tr",
         {},
-        el("td", { class: "name" }, s.estimator, el("span", { class: "model" }, e.provider === "baseline" ? "estimate at the time of the meal" : `${e.provider} · ${e.model}`)),
+        el("td", { class: "name" }, s.estimator, el("span", { class: "model" }, `${e.provider} · ${e.model}`)),
         el("td", {}, el("b", {}, fmt(s.mae, state.target))),
         el("td", {}, s.mae_ci ? `${fmt(s.mae_ci[0], state.target)}–${fmt(s.mae_ci[1], state.target)}` : "–"),
         modes.map((mode) => el("td", {}, fmt(byMode[mode].get(s.estimator)?.mae ?? null, state.target))),
@@ -179,7 +181,6 @@ function drawTable(list) {
         el("td", {}, fmt(s.median_ae, state.target)),
         el("td", {}, pct(s.within_tolerance)),
         el("td", {}, s.mape === null ? "–" : `${Math.round(s.mape)} %`),
-        state.target === "carbs" ? el("td", {}, pct(s.in_range)) : null,
         spread ? el("td", {}, s.spread === null ? "–" : s.spread.toFixed(1)) : null,
         el("td", { title: s.missing ? `${s.missing} estimates missing` : "" }, s.missing ? `${s.meals}*` : s.meals),
         el("td", {}, s.cost_usd === null ? "–" : s.cost_usd.toFixed(4)),
@@ -224,7 +225,7 @@ function drawMeals(list) {
 function drawStats() {
   const d = state.data;
   const stat = (label, value) => el("span", { class: "stat" }, `${label} `, el("b", {}, value));
-  $("stats").replaceChildren(stat("Meals", d.meals.count), stat("Models", new Set(d.estimators.filter((e) => e.provider !== "baseline").map((e) => e.model)).size), stat("Updated", d.created));
+  $("stats").replaceChildren(stat("Meals", d.meals.count), stat("Models", new Set(d.estimators.map((e) => e.model)).size), stat("Updated", d.created));
 }
 
 function segmented(id, options, key) {
