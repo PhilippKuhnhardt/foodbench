@@ -43,7 +43,7 @@ class RunAndScoreTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         meal(self.root / "meals", "a")  # 68 g carbs, 12 g fat, 22 g protein, text only
-        bar = {"method": "label", "items": [{"name": "Bar", "carbs_g": 20, "fat_g": 3, "protein_g": 2}]}
+        bar = {"method": "label", "items": [{"name": "Bar", "carbs_g": 20}]}
         meal(self.root / "meals", "b", truth=bar)
         self.meals = load_meals(self.root / "meals")
         self.results = self.root / "results"
@@ -73,7 +73,7 @@ class RunAndScoreTest(unittest.TestCase):
         self.assertEqual(carbs["mape"], round((6 / 68 + 6 / 20) / 2 * 100, 1))
         self.assertEqual(carbs["spread"], 2.8)
         fat = scores[("fixed", "fat")]
-        self.assertEqual((fat["meals"], fat["mae"]), (2, 6.0))
+        self.assertEqual((fat["meals"], fat["mae"]), (1, 6.0))  # b knows no fat
         self.assertEqual(scores[("fixed", "kcal")]["mae"], 6 * 17)
 
     def test_overall_pools_every_input_a_meal_has(self) -> None:

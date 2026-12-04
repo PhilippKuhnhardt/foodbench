@@ -41,8 +41,9 @@
 - `id` equals the folder name.
 - `truth.method`: `weighed` (components weighed, values per 100 g looked up) or `label` (packaged food
   counted from the label).
-- Each item gives `weight_g` with `per_100g` (`carbs`, `fat`, `protein`), or fixed grams `carbs_g`,
-  `fat_g`, `protein_g`. Energy follows from them.
+- Each item gives `weight_g` with `per_100g` (`carbs` required, `fat` and `protein` where known), or
+  fixed grams `carbs_g` (with `fat_g`, `protein_g` where known). A nutrient counts as known for a meal
+  only when every item has it, and is scored only on those meals; energy needs all three.
 - `inputs.photos` is written by `foodbench photos`.
 
 Changing a text or photo invalidates that meal's stored estimates; changing only the truth re-scores

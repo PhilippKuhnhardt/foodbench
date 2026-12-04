@@ -28,7 +28,8 @@ often; the mean is then the meal's estimate and the spread between repeats is sh
 all inputs: the mean absolute error (MAE) over every meal and every input it has. The details add, per
 nutrient, a 95 % bootstrap interval, the MAE per input, median absolute error, bias (positive = too
 high), the share within a tolerance (±10 g carbs, ±5 g fat or protein, ±100 kcal), mean percentage
-error, and cost and time per estimate.
+error, and cost and time per estimate. Some meals know only their carbohydrates; a nutrient is scored on
+the meals that know it.
 
 ## Versions
 
