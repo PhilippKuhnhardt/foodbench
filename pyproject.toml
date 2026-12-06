@@ -1,0 +1,36 @@
+[project]
+name = "foodbench"
+version = "0.1.0"
+description = "Benchmark for carbohydrate estimation of meals by language models, with and without grounding tools."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic==2.3.0",
+    "openai==3.41.0",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
+]
+
+[project.scripts]
+foodbench = "foodbench.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "C4", "PIE", "RUF"]
+
+[tool.ty.environment]
+python-version = "3.14"
