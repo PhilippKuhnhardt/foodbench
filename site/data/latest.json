@@ -1,18 +1,18 @@
 {
  "version": "latest",
- "created": "2026-12-02",
+ "created": "2026-12-06",
  "meals": {
-  "count": 0,
-  "with_photos": 0,
+  "count": 2,
+  "with_photos": 2,
   "by_truth": {
-   "weighed": 0,
+   "weighed": 2,
    "label": 0
   },
   "with_target": {
-   "carbs": 0,
-   "fat": 0,
-   "protein": 0,
-   "kcal": 0
+   "carbs": 2,
+   "fat": 2,
+   "protein": 2,
+   "kcal": 2
   }
  },
  "modes": {
@@ -41,5 +41,42 @@
  },
  "estimators": [],
  "scores": [],
- "meal_results": []
+ "meal_results": [
+  {
+   "id": "2026-12-06-brotzeit-salami-cheddar",
+   "date": "2026-12-06",
+   "truth_method": "weighed",
+   "tags": [
+    "home",
+    "bread"
+   ],
+   "photos": 1,
+   "text": "Dinkel-Vollkornbrot mit Butter, Salami und Cheddar",
+   "truth": {
+    "carbs": 40.1,
+    "fat": 28.1,
+    "protein": 21.2,
+    "kcal": 498.1
+   },
+   "estimates": {}
+  },
+  {
+   "id": "2026-12-06-spaghetti-amatriciana",
+   "date": "2026-12-06",
+   "truth_method": "weighed",
+   "tags": [
+    "home",
+    "pasta"
+   ],
+   "photos": 1,
+   "text": "Spaghetti all'Amatriciana: Tomatensauce mit Guanciale, obendrauf gebratener Guanciale und geriebener Pecorino",
+   "truth": {
+    "carbs": 57.6,
+    "fat": 32.1,
+    "protein": 17.3,
+    "kcal": 588.5
+   },
+   "estimates": {}
+  }
+ ]
 }

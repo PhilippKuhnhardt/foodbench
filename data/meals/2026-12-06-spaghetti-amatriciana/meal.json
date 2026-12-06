@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-06-spaghetti-amatriciana",
+  "date": "2026-12-06",
+  "truth": {
+    "method": "weighed",
+    "items": [
+      {
+        "name": "Spaghetti all'amatriciana from the pot",
+        "weight_g": 260,
+        "per_100g": {
+          "carbs": 22.17,
+          "fat": 6.39,
+          "protein": 5.67
+        },
+        "source": "pot of 1660 g weighed: 500 g dry spaghetti (label 71.2/2.0/12.5), 400 g canned tomatoes (can size assumed, 3.0/0.2/1.1), 100 g guanciale (USDA pork jowl 0/69.6/6.4), 80 g pecorino (0/32/26)"
+      },
+      {
+        "name": "Guanciale, fried",
+        "weight_g": 20,
+        "per_100g": {
+          "carbs": 0,
+          "fat": 69.6,
+          "protein": 6.4
+        },
+        "source": "USDA pork jowl, raw values"
+      },
+      {
+        "name": "Pecorino, grated",
+        "weight_g": 5,
+        "per_100g": {
+          "carbs": 0,
+          "fat": 32,
+          "protein": 26
+        },
+        "source": "typical label"
+      }
+    ]
+  },
+  "inputs": {
+    "photos": [
+      "photo-1.jpg"
+    ],
+    "text": "Spaghetti all'Amatriciana: Tomatensauce mit Guanciale, obendrauf gebratener Guanciale und geriebener Pecorino"
+  },
+  "tags": [
+    "home",
+    "pasta"
+  ]
+}
