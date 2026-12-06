@@ -7,8 +7,9 @@
    fat and protein count). Tare the plate, add one component at a time and note each weight.
 3. Photograph the full plate before eating, as anyone would for a quick estimate. Put the files into the folder in
    the order they should be shown (HEIC, PNG or JPEG; `foodbench photos` converts them).
-4. Write `text` as a short description, the way you would describe the meal in passing ("Spaghetti
-   Bolognese, großer Teller").
+4. Write `text` as a short description without amounts or weights, the way you would describe the meal in
+   passing ("Spaghetti Bolognese, großer Teller"). The weights are for the truth; the benchmark asks how
+   well a model estimates them from the photo and a few words. Explain an unusual recipe in one clause.
 5. Look up carbohydrates (without fiber), fat and protein per 100 g for each component: the package
    label first, otherwise BLS 4.0 or USDA, and name the source.
 6. Leave out what was not eaten: weigh leftovers and subtract them.
