@@ -43,6 +43,16 @@
           "protein": 0
         },
         "source": "label; amount estimated"
+      },
+      {
+        "name": "Balsamic vinegar",
+        "weight_g": 4,
+        "per_100g": {
+          "carbs": 17.0,
+          "fat": 0,
+          "protein": 0.5
+        },
+        "source": "USDA vinegar, balsamic"
       }
     ]
   },
@@ -50,7 +60,7 @@
     "photos": [
       "photo-1.jpg"
     ],
-    "text": "Griechischer Salat: Gurke, Cherrytomaten und Feta mit Olivenöl"
+    "text": "Griechischer Salat: Gurke, Cherrytomaten und Feta mit Olivenöl und Balsamico"
   },
   "tags": [
     "home",
