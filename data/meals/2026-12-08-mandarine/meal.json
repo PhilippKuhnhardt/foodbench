@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-08-mandarine",
+  "date": "2026-12-08",
+  "truth": {
+    "method": "weighed",
+    "items": [
+      {
+        "name": "Mandarin, peeled segments",
+        "weight_g": 103,
+        "per_100g": {
+          "carbs": 11.5,
+          "fat": 0.3,
+          "protein": 0.8
+        },
+        "source": "USDA tangerines (mandarin oranges), raw (carbs without fiber)"
+      }
+    ]
+  },
+  "inputs": {
+    "photos": [
+      "photo-1.jpg"
+    ],
+    "text": "Eine geschälte Mandarine"
+  },
+  "tags": [
+    "home",
+    "fruit"
+  ]
+}
