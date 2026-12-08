@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-08-griechischer-salat",
+  "date": "2026-12-08",
+  "truth": {
+    "method": "weighed",
+    "items": [
+      {
+        "name": "Cucumber, raw, with peel",
+        "weight_g": 70,
+        "per_100g": {
+          "carbs": 3.1,
+          "fat": 0.1,
+          "protein": 0.7
+        },
+        "source": "USDA cucumber with peel, raw (carbs without fiber)"
+      },
+      {
+        "name": "Cherry tomatoes, raw",
+        "weight_g": 80,
+        "per_100g": {
+          "carbs": 2.7,
+          "fat": 0.2,
+          "protein": 0.9
+        },
+        "source": "USDA tomatoes, red, ripe, raw (carbs without fiber)"
+      },
+      {
+        "name": "Feta",
+        "weight_g": 70,
+        "per_100g": {
+          "carbs": 0.7,
+          "fat": 22,
+          "protein": 16
+        },
+        "source": "typical label, feta"
+      },
+      {
+        "name": "Olive oil",
+        "weight_g": 8,
+        "per_100g": {
+          "carbs": 0,
+          "fat": 100,
+          "protein": 0
+        },
+        "source": "label; amount estimated"
+      }
+    ]
+  },
+  "inputs": {
+    "photos": [
+      "photo-1.jpg"
+    ],
+    "text": "Griechischer Salat: Gurke, Cherrytomaten und Feta mit Olivenöl"
+  },
+  "tags": [
+    "home",
+    "salad"
+  ]
+}
