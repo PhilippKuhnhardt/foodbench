@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-11-salamipizza",
+  "date": "2026-12-11",
+  "truth": {
+    "method": "label",
+    "items": [
+      {
+        "name": "Frozen stone-baked pizza with salami and cheese, whole (487 g)",
+        "carbs_g": 138,
+        "fat_g": 44,
+        "protein_g": 49,
+        "source": "package label, 1 pizza = 487 g (per 100 g: 28 carbs, 9.1 fat, 10 protein)"
+      }
+    ]
+  },
+  "inputs": {
+    "photos": [
+      "photo-1.jpg"
+    ],
+    "text": "Eine ganze Tiefkühl-Steinofenpizza mit Salami und Käse"
+  },
+  "tags": [
+    "home",
+    "pizza",
+    "packaged"
+  ]
+}
