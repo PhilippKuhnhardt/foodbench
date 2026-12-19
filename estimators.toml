@@ -83,3 +83,10 @@ name = "gemini-4-neon+usda"
 provider = "openrouter"
 model = "google/gemini-4-neon"
 tools = ["usda"]
+
+# DeepSeek, through OpenRouter. V4.1 Flash reads images natively; the snapshot is pinned so a later
+# update of the alias does not change what this row measures.
+[[estimator]]
+name = "deepseek-v4.1-flash-1214"
+provider = "openrouter"
+model = "deepseek/deepseek-v4.1-flash-1214"

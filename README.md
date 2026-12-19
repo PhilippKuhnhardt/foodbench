@@ -4,8 +4,8 @@ How well do language models estimate the nutrients of a meal from a photo or a s
 do lookup tools help? foodbench compares them on weighed home-cooked and packaged meals. It is a small,
 private benchmark that grows meal by meal; it is public so the method and the numbers can be checked.
 
-**Dashboard:** https://philippkuhnhardt.github.io/foodbench/ (ranking per nutrient, details per input,
-every meal, method).
+Everything runs locally: the repository holds the benchmark code, the meals and the results. The
+dashboard (ranking per nutrient, details per input, every meal, method) is a static page in `site/`.
 
 ## What is compared
 
@@ -55,13 +55,16 @@ Keys come from the environment: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUT
 A run only asks for estimates it does not have yet (same meal inputs, mode and repeat), so new meals or
 estimators cost only the new calls; failed calls are retried on the next run.
 
-On GitHub, the `benchmark` workflow (run by hand) does the same with the repository secrets of those
-names, commits the results and can cut a release; the `pages` workflow publishes `site/`.
+To look at the results, serve the dashboard locally and open http://localhost:8000:
+
+```sh
+python3 -m http.server -d site
+```
 
 ## Development
 
 `uv run ruff check .`, `uv run ruff format .`, `uv run ty check` and
-`uv run python -m unittest discover -s tests -t .` run in CI. The dashboard is plain HTML, CSS and
+`uv run python -m unittest discover -s tests -t .` check the code. The dashboard is plain HTML, CSS and
 JavaScript in `site/`; preview it with `python3 -m http.server -d site`.
 
 Code under the MIT license; meal data and photos under CC BY 4.0.

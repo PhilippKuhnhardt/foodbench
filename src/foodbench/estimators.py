@@ -18,7 +18,8 @@ from foodbench import tools as tool_registry
 from foodbench.dataset import Meal
 
 MAX_ROUNDS = 10
-MAX_OUTPUT_TOKENS = 4000
+# Room for reasoning models, whose thinking counts against the limit before the answer.
+MAX_OUTPUT_TOKENS = 16000
 PROVIDERS = ("anthropic", "openai", "openrouter")
 KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
 
