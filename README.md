@@ -50,7 +50,8 @@ uv run foodbench report                     # site/data/latest.json and results/
 uv run foodbench release v1
 ```
 
-Keys come from the environment: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`,
+Keys come from a `.env` file in the repository folder (`cp .env.example .env` and fill it in; git ignores
+it) or from the environment, which wins: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`,
 `FDC_API_KEY` (USDA, falls back to the rate-limited `DEMO_KEY`).
 A run only asks for estimates it does not have yet (same meal inputs, mode and repeat), so new meals or
 estimators cost only the new calls; failed calls are retried on the next run.

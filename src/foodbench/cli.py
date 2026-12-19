@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -16,6 +17,7 @@ MEALS = ROOT / "data" / "meals"
 RESULTS = ROOT / "results"
 SITE_DATA = ROOT / "site" / "data"
 CONFIG = ROOT / "estimators.toml"
+ENV = ROOT / ".env"
 
 TEMPLATE = {
     "id": "",
@@ -127,7 +129,27 @@ def cmd_release(args: argparse.Namespace) -> int:
     return 0
 
 
+def load_env(path: Path) -> None:
+    """Sets KEY=value lines of a .env file as environment variables; a variable already set wins.
+
+    Blank lines and lines starting with # are skipped; `export ` in front and quotes around the value are
+    allowed."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.removeprefix("export ").split("=", 1)
+        key, value = key.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
+
+
 def main(argv: list[str] | None = None) -> int:
+    load_env(ENV)
     parser = argparse.ArgumentParser(prog="foodbench", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
