@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>foodbench</title>
+  <meta name="description" content="A private benchmark for nutrient estimation of meals by language models.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <div>
+      <h1>foodbench</h1>
+      <p class="lede">A private benchmark for nutrient estimation of meals by language models.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <nav class="controls wrap" aria-label="Controls">
+    <div class="segmented" id="target" role="group" aria-label="Nutrient"></div>
+    <label class="check"><input type="checkbox" id="tools"> With tools and web search</label>
+    <select id="version" aria-label="Version"></select>
+  </nav>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="card-head">
+        <h2 id="headline">Average error</h2>
+        <p class="sub" id="headline-sub"></p>
+      </div>
+      <div id="chart-error" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Bias</h2>
+        <p class="sub">Average signed error. Right of zero: estimates too high, left: too low.</p>
+      </div>
+      <div id="chart-bias" class="chart"></div>
+    </section>
+
+    <details class="card">
+      <summary><h2>Details</h2></summary>
+      <div class="table-wrap"><table id="board"></table></div>
+      <ul class="method notes">
+        <li><b>Error</b>: mean absolute error over all meals and inputs. <b>95 % interval</b>: bootstrap over the estimates; overlapping intervals are not clearly different.</li>
+        <li><b>Photo, Photo + text, Text</b>: the same error per input.</li>
+        <li><b>Within</b>: share of estimates within the tolerance. <b>Error %</b>: relative error.</li>
+        <li><b>Meals</b>: meals scored; * some estimates missing.</li>
+      </ul>
+    </details>
+
+    <details class="card">
+      <summary><h2>Meals</h2></summary>
+      <label class="inline">Estimator <select id="meal-estimator"></select></label>
+      <label class="inline">Input <select id="meal-mode"></select></label>
+      <div class="table-wrap tall"><table id="meals"></table></div>
+    </details>
+
+    <details class="card">
+      <summary><h2>Method</h2></summary>
+      <ul class="method">
+        <li>Truth: every component weighed; carbs (without fiber), fat and protein per 100 g from the label or BLS/USDA.</li>
+        <li>Energy = 4 × carbs + 9 × fat + 4 × protein.</li>
+        <li>Inputs: a photo, a photo with a short description, or the description alone. Same instructions and answer format for every model; one estimate per meal and input.</li>
+        <li>Tolerance: ±10 g carbs, ±5 g fat or protein, ±100 kcal.</li>
+        <li>Versions: <em>latest</em> grows with every meal; v1, v2 … are frozen.</li>
+      </ul>
+      <p class="sub"><a href="https://github.com/PhilippKuhnhardt/foodbench">Code, meals and raw answers on GitHub</a></p>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

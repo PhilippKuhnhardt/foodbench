@@ -1,0 +1,82 @@
+{
+ "version": "latest",
+ "created": "2026-12-06",
+ "meals": {
+  "count": 2,
+  "with_photos": 2,
+  "by_truth": {
+   "weighed": 2,
+   "label": 0
+  },
+  "with_target": {
+   "carbs": 2,
+   "fat": 2,
+   "protein": 2,
+   "kcal": 2
+  }
+ },
+ "modes": {
+  "all": "all inputs",
+  "photo": "photo only",
+  "photo_text": "photo and short text",
+  "text": "short text only"
+ },
+ "targets": {
+  "carbs": {
+   "label": "carbohydrates (g)",
+   "tolerance": 10.0
+  },
+  "fat": {
+   "label": "fat (g)",
+   "tolerance": 5.0
+  },
+  "protein": {
+   "label": "protein (g)",
+   "tolerance": 5.0
+  },
+  "kcal": {
+   "label": "energy (kcal)",
+   "tolerance": 100.0
+  }
+ },
+ "estimators": [],
+ "scores": [],
+ "meal_results": [
+  {
+   "id": "2026-12-06-brotzeit-salami-cheddar",
+   "date": "2026-12-06",
+   "truth_method": "weighed",
+   "tags": [
+    "home",
+    "bread"
+   ],
+   "photos": 1,
+   "text": "Dinkel-Vollkornbrot mit Butter, Salami und Cheddar",
+   "truth": {
+    "carbs": 40.1,
+    "fat": 28.1,
+    "protein": 21.2,
+    "kcal": 498.1
+   },
+   "estimates": {}
+  },
+  {
+   "id": "2026-12-06-spaghetti-amatriciana",
+   "date": "2026-12-06",
+   "truth_method": "weighed",
+   "tags": [
+    "home",
+    "pasta"
+   ],
+   "photos": 1,
+   "text": "Spaghetti all'Amatriciana: Tomatensauce mit Guanciale, obendrauf gebratener Guanciale und geriebener Pecorino",
+   "truth": {
+    "carbs": 57.6,
+    "fat": 32.1,
+    "protein": 17.3,
+    "kcal": 588.5
+   },
+   "estimates": {}
+  }
+ ]
+}

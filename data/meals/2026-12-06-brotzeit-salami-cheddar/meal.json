@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-06-brotzeit-salami-cheddar",
+  "date": "2026-12-06",
+  "truth": {
+    "method": "weighed",
+    "items": [
+      {
+        "name": "Spelt wholegrain bread",
+        "weight_g": 105,
+        "per_100g": {
+          "carbs": 38,
+          "fat": 2.5,
+          "protein": 9.0
+        },
+        "source": "typical label, spelt wholegrain bread"
+      },
+      {
+        "name": "Butter",
+        "weight_g": 10,
+        "per_100g": {
+          "carbs": 0.6,
+          "fat": 83,
+          "protein": 0.7
+        },
+        "source": "BLS"
+      },
+      {
+        "name": "Salami",
+        "weight_g": 34,
+        "per_100g": {
+          "carbs": 0.5,
+          "fat": 33,
+          "protein": 21
+        },
+        "source": "BLS salami, approx."
+      },
+      {
+        "name": "Cheddar",
+        "weight_g": 18,
+        "per_100g": {
+          "carbs": 0.1,
+          "fat": 33,
+          "protein": 25
+        },
+        "source": "BLS cheddar"
+      }
+    ]
+  },
+  "inputs": {
+    "photos": [
+      "photo-1.jpg"
+    ],
+    "text": "Dinkel-Vollkornbrot mit Butter, Salami und Cheddar"
+  },
+  "tags": [
+    "home",
+    "bread"
+  ]
+}
