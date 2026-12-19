@@ -1,7 +1,8 @@
-# Estimators compared by `foodbench run`. Each one is a model at a provider, optionally with a grounding
-# tool (src/foodbench/tools.py) or the provider's own web search. Keys come from the environment:
-# ANTHROPIC_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY (FDC_API_KEY for the USDA tool, else DEMO_KEY).
-# Costs: OpenRouter reports them; for the others set price_input / price_output in USD per million tokens.
+# Estimators compared by `foodbench run`. Every model runs through OpenRouter (OPENROUTER_API_KEY), which also
+# reports the cost of each call; `model` is the OpenRouter model id (https://openrouter.ai/models).
+# An estimator can get a grounding tool (src/foodbench/tools.py; FDC_API_KEY for the USDA tool, else DEMO_KEY)
+# or web search (OpenRouter's web plugin, `:online`; it uses the native search of Anthropic and OpenAI models).
+# The code also speaks to Anthropic and OpenAI directly (provider "anthropic" / "openai", their own keys).
 # An estimator's name is its identity in the results: give a changed setup a new name.
 #
 # Every model runs without tools; the tool variants run on one model per vendor to keep the bill small.
@@ -9,60 +10,62 @@
 # OpenAI.
 [[estimator]]
 name = "gpt-6.2-sol"
-provider = "openai"
-model = "gpt-6.2-sol"
+provider = "openrouter"
+model = "openai/gpt-6.2-sol"
 
 [[estimator]]
-name = "gpt-6.2-terra"
-provider = "openai"
-model = "gpt-6.2-terra"
+name = "gpt-6.1-terra"
+provider = "openrouter"
+model = "openai/gpt-6.1-terra"
 
 [[estimator]]
-name = "gpt-6.2-luna"
-provider = "openai"
-model = "gpt-6.2-luna"
+name = "gpt-6-luna"
+provider = "openrouter"
+model = "openai/gpt-6-luna"
 
 [[estimator]]
 name = "gpt-6.2-sol+usda"
-provider = "openai"
-model = "gpt-6.2-sol"
+provider = "openrouter"
+model = "openai/gpt-6.2-sol"
 tools = ["usda"]
 
 [[estimator]]
 name = "gpt-6.2-sol+web"
-provider = "openai"
-model = "gpt-6.2-sol"
+provider = "openrouter"
+model = "openai/gpt-6.2-sol"
 web_search = true
+
 
 # Anthropic.
 [[estimator]]
-name = "claude-opus-5-5"
-provider = "anthropic"
-model = "claude-opus-5-5"
+name = "claude-opus-5.5"
+provider = "openrouter"
+model = "anthropic/claude-opus-5.5"
 
 [[estimator]]
-name = "claude-sonnet-5-5"
-provider = "anthropic"
-model = "claude-sonnet-5-5"
+name = "claude-sonnet-5.5"
+provider = "openrouter"
+model = "anthropic/claude-sonnet-5.5"
 
 [[estimator]]
-name = "claude-haiku-5-5"
-provider = "anthropic"
-model = "claude-haiku-5-5"
+name = "claude-haiku-5.5"
+provider = "openrouter"
+model = "anthropic/claude-haiku-5.5"
 
 [[estimator]]
-name = "claude-opus-5-5+usda"
-provider = "anthropic"
-model = "claude-opus-5-5"
+name = "claude-opus-5.5+usda"
+provider = "openrouter"
+model = "anthropic/claude-opus-5.5"
 tools = ["usda"]
 
 [[estimator]]
-name = "claude-opus-5-5+web"
-provider = "anthropic"
-model = "claude-opus-5-5"
+name = "claude-opus-5.5+web"
+provider = "openrouter"
+model = "anthropic/claude-opus-5.5"
 web_search = true
 
-# Google Gemini 4, through OpenRouter (web search there is OpenRouter's own, not Google's).
+
+# Google Gemini 4.
 [[estimator]]
 name = "gemini-4-neon"
 provider = "openrouter"
@@ -84,8 +87,9 @@ provider = "openrouter"
 model = "google/gemini-4-neon"
 tools = ["usda"]
 
-# DeepSeek, through OpenRouter. V4.1 Flash reads images natively; the snapshot is pinned so a later
-# update of the alias does not change what this row measures.
+
+# DeepSeek. V4.1 Flash reads images natively; the snapshot is pinned so a later update of the alias does not
+# change what this row measures.
 [[estimator]]
 name = "deepseek-v4.1-flash-1214"
 provider = "openrouter"

@@ -9,9 +9,9 @@ dashboard (ranking per nutrient, details per input, every meal, method) is a sta
 
 ## What is compared
 
-- **Estimators** (`estimators.toml`): a model at a provider (OpenAI, Anthropic, or anything on
-  OpenRouter, such as Gemini), alone or with a lookup tool (`usda`: USDA FoodData Central, nutrients per
-  100 g and typical portions with gram weights) or the provider's web search. New tools go into
+- **Estimators** (`estimators.toml`): a model on OpenRouter (OpenAI, Anthropic, Google, DeepSeek, …),
+  alone or with a lookup tool (`usda`: USDA FoodData Central, nutrients per 100 g and typical portions
+  with gram weights) or OpenRouter's web search. New tools go into
   `src/foodbench/tools.py`; food recognition APIs can be added the same way.
 - **Inputs**: `photo`, `photo_text` and `text`: a photo, a photo with a short description, or the
   description alone.
@@ -45,14 +45,14 @@ uv run foodbench new spaghetti-bolognese    # data/meals/<date>-spaghetti-bologn
 uv run foodbench photos                     # upright JPEG, max 2048 px, all metadata (GPS!) removed
 uv run foodbench check                      # validates every meal, refuses photos with metadata
 uv run foodbench run --dry-run              # how many calls are missing
-uv run foodbench run --estimators claude-opus-5-5 --modes text photo_text
+uv run foodbench run --estimators claude-opus-5.5 --modes text photo_text
 uv run foodbench report                     # site/data/latest.json and results/REPORT.md
 uv run foodbench release v1
 ```
 
 Keys come from a `.env` file in the repository folder (`cp .env.example .env` and fill it in; git ignores
-it) or from the environment, which wins: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`,
-`FDC_API_KEY` (USDA, falls back to the rate-limited `DEMO_KEY`).
+it) or from the environment, which wins: `OPENROUTER_API_KEY` for every model, optionally `FDC_API_KEY` (USDA,
+falls back to the rate-limited `DEMO_KEY`).
 A run only asks for estimates it does not have yet (same meal inputs, mode and repeat), so new meals or
 estimators cost only the new calls; failed calls are retried on the next run.
 
