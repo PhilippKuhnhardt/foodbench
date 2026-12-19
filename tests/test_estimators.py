@@ -25,7 +25,13 @@ class EstimatorsTest(unittest.TestCase):
 
     def test_config_in_the_repository_loads(self) -> None:
         loaded = estimators.load(Path(__file__).parent.parent / "estimators.toml")
-        self.assertTrue(any(e.tools == ["usda"] for e in loaded))
+        self.assertTrue(loaded)
+
+    def test_known_tool_is_loaded(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "e.toml"
+            path.write_text('[[estimator]]\nname = "x"\nprovider = "openrouter"\nmodel = "m"\ntools = ["usda"]\n')
+            self.assertEqual(estimators.load(path)[0].tools, ["usda"])
 
     def test_unknown_tool_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
