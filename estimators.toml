@@ -11,6 +11,11 @@
 
 # OpenAI.
 [[estimator]]
+name = "gpt-6.3-astra"
+provider = "openrouter"
+model = "openai/gpt-6.3-astra"
+
+[[estimator]]
 name = "gpt-6.2-sol"
 provider = "openrouter"
 model = "openai/gpt-6.2-sol"
