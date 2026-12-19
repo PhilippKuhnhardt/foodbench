@@ -5,7 +5,9 @@
 # The code also speaks to Anthropic and OpenAI directly (provider "anthropic" / "openai", their own keys).
 # An estimator's name is its identity in the results: give a changed setup a new name.
 #
-# Every model runs without tools; the tool variants run on one model per vendor to keep the bill small.
+# Every model runs without tools. The tool and web search variants (one model per vendor) were run once on
+# 2026-12-19 and dropped: on 5 meals they changed the carb error by at most 1.3 g, within the noise, at more
+# than half the cost. Their answers are kept in results/archive/.
 
 # OpenAI.
 [[estimator]]
@@ -24,20 +26,6 @@ provider = "openrouter"
 model = "openai/gpt-6-luna"
 
 [[estimator]]
-name = "gpt-6.2-sol+usda"
-provider = "openrouter"
-model = "openai/gpt-6.2-sol"
-tools = ["usda"]
-
-[[estimator]]
-name = "gpt-6.2-sol+web"
-provider = "openrouter"
-model = "openai/gpt-6.2-sol"
-web_search = true
-
-
-# Anthropic.
-[[estimator]]
 name = "claude-opus-5.5"
 provider = "openrouter"
 model = "anthropic/claude-opus-5.5"
@@ -53,20 +41,6 @@ provider = "openrouter"
 model = "anthropic/claude-haiku-5.5"
 
 [[estimator]]
-name = "claude-opus-5.5+usda"
-provider = "openrouter"
-model = "anthropic/claude-opus-5.5"
-tools = ["usda"]
-
-[[estimator]]
-name = "claude-opus-5.5+web"
-provider = "openrouter"
-model = "anthropic/claude-opus-5.5"
-web_search = true
-
-
-# Google Gemini 4.
-[[estimator]]
 name = "gemini-4-neon"
 provider = "openrouter"
 model = "google/gemini-4-neon"
@@ -81,15 +55,6 @@ name = "gemini-4-hydrogen"
 provider = "openrouter"
 model = "google/gemini-4-hydrogen"
 
-[[estimator]]
-name = "gemini-4-neon+usda"
-provider = "openrouter"
-model = "google/gemini-4-neon"
-tools = ["usda"]
-
-
-# DeepSeek. V4.1 Flash reads images natively; the snapshot is pinned so a later update of the alias does not
-# change what this row measures.
 [[estimator]]
 name = "deepseek-v4.1-flash-1214"
 provider = "openrouter"
