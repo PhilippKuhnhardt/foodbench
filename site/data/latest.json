@@ -1,18 +1,18 @@
 {
  "version": "latest",
- "created": "2026-12-06",
+ "created": "2026-12-19",
  "meals": {
-  "count": 2,
-  "with_photos": 2,
+  "count": 5,
+  "with_photos": 5,
   "by_truth": {
-   "weighed": 2,
-   "label": 0
+   "weighed": 4,
+   "label": 1
   },
   "with_target": {
-   "carbs": 2,
-   "fat": 2,
-   "protein": 2,
-   "kcal": 2
+   "carbs": 5,
+   "fat": 5,
+   "protein": 5,
+   "kcal": 5
   }
  },
  "modes": {
@@ -39,8 +39,4921 @@
    "tolerance": 100.0
   }
  },
- "estimators": [],
- "scores": [],
+ "estimators": [
+  {
+   "name": "claude-haiku-5.5",
+   "provider": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "claude-opus-5.5",
+   "provider": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "claude-opus-5.5+usda",
+   "provider": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "tools": [
+    "usda"
+   ],
+   "web_search": false
+  },
+  {
+   "name": "claude-opus-5.5+web",
+   "provider": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "tools": [],
+   "web_search": true
+  },
+  {
+   "name": "claude-sonnet-5.5",
+   "provider": "openrouter",
+   "model": "anthropic/claude-sonnet-5.5",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "deepseek-v4.1-flash-1214",
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gemini-4-carbon",
+   "provider": "openrouter",
+   "model": "google/gemini-4-carbon",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gemini-4-hydrogen",
+   "provider": "openrouter",
+   "model": "google/gemini-4-hydrogen",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gemini-4-neon",
+   "provider": "openrouter",
+   "model": "google/gemini-4-neon",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gemini-4-neon+usda",
+   "provider": "openrouter",
+   "model": "google/gemini-4-neon",
+   "tools": [
+    "usda"
+   ],
+   "web_search": false
+  },
+  {
+   "name": "gpt-6-luna",
+   "provider": "openrouter",
+   "model": "openai/gpt-6-luna",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gpt-6.1-terra",
+   "provider": "openrouter",
+   "model": "openai/gpt-6.1-terra",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gpt-6.2-sol",
+   "provider": "openrouter",
+   "model": "openai/gpt-6.2-sol",
+   "tools": [],
+   "web_search": false
+  },
+  {
+   "name": "gpt-6.2-sol+usda",
+   "provider": "openrouter",
+   "model": "openai/gpt-6.2-sol",
+   "tools": [
+    "usda"
+   ],
+   "web_search": false
+  },
+  {
+   "name": "gpt-6.2-sol+web",
+   "provider": "openrouter",
+   "model": "openai/gpt-6.2-sol",
+   "tools": [],
+   "web_search": true
+  }
+ ],
+ "scores": [
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 9.76,
+   "mae_ci": [
+    4.36,
+    16.66
+   ],
+   "median_ae": 3.9,
+   "bias": -3.68,
+   "mape": 15.9,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.00059,
+   "seconds": 4.2
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.15,
+   "mae_ci": [
+    2.31,
+    6.37
+   ],
+   "median_ae": 3.0,
+   "bias": 2.53,
+   "mape": 17.0,
+   "within_tolerance": 0.733,
+   "spread": null,
+   "cost_usd": 0.00059,
+   "seconds": 4.2
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.18,
+   "mae_ci": [
+    2.43,
+    6.19
+   ],
+   "median_ae": 3.0,
+   "bias": 3.51,
+   "mape": 25.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00059,
+   "seconds": 4.2
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 81.55,
+   "mae_ci": [
+    48.39,
+    119.73
+   ],
+   "median_ae": 54.0,
+   "bias": 22.13,
+   "mape": 17.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00059,
+   "seconds": 4.2
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 2.24,
+   "mae_ci": [
+    0.82,
+    3.68
+   ],
+   "median_ae": 3.0,
+   "bias": -0.2,
+   "mape": 3.1,
+   "within_tolerance": 1.0,
+   "spread": null,
+   "cost_usd": 0.00068,
+   "seconds": 4.5
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.94,
+   "mae_ci": [
+    1.44,
+    10.3
+   ],
+   "median_ae": 3.0,
+   "bias": 3.74,
+   "mape": 20.9,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00068,
+   "seconds": 4.5
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.62,
+   "mae_ci": [
+    2.88,
+    10.3
+   ],
+   "median_ae": 7.7,
+   "bias": 6.62,
+   "mape": 36.7,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00068,
+   "seconds": 4.5
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 59.34,
+   "mae_ci": [
+    13.12,
+    124.14
+   ],
+   "median_ae": 54.0,
+   "bias": 59.34,
+   "mape": 16.2,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00068,
+   "seconds": 4.5
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 11.72,
+   "mae_ci": [
+    2.5,
+    25.78
+   ],
+   "median_ae": 3.9,
+   "bias": -4.2,
+   "mape": 18.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0007,
+   "seconds": 4.3
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.04,
+   "mae_ci": [
+    2.08,
+    8.56
+   ],
+   "median_ae": 3.9,
+   "bias": 2.24,
+   "mape": 20.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0007,
+   "seconds": 4.3
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 2.84,
+   "mae_ci": [
+    0.16,
+    5.9
+   ],
+   "median_ae": 0.6,
+   "bias": 2.8,
+   "mape": 19.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0007,
+   "seconds": 4.3
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 103.6,
+   "mae_ci": [
+    43.34,
+    175.2
+   ],
+   "median_ae": 115.5,
+   "bias": 14.56,
+   "mape": 20.3,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.0007,
+   "seconds": 4.3
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 15.32,
+   "mae_ci": [
+    6.06,
+    29.54
+   ],
+   "median_ae": 10.1,
+   "bias": -6.64,
+   "mape": 26.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00039,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 2.46,
+   "mae_ci": [
+    0.84,
+    4.82
+   ],
+   "median_ae": 1.9,
+   "bias": 1.62,
+   "mape": 9.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00039,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.08,
+   "mae_ci": [
+    1.28,
+    5.56
+   ],
+   "median_ae": 2.8,
+   "bias": 1.12,
+   "mape": 19.4,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00039,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "claude-haiku-5.5",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 81.7,
+   "mae_ci": [
+    21.42,
+    151.48
+   ],
+   "median_ae": 35.0,
+   "bias": -7.5,
+   "mape": 14.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00039,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 13.57,
+   "mae_ci": [
+    7.05,
+    22.31
+   ],
+   "median_ae": 8.4,
+   "bias": -3.61,
+   "mape": 22.2,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.02138,
+   "seconds": 6.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.8,
+   "mae_ci": [
+    2.81,
+    9.58
+   ],
+   "median_ae": 3.5,
+   "bias": 0.83,
+   "mape": 23.3,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.02138,
+   "seconds": 6.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.67,
+   "mae_ci": [
+    2.28,
+    7.35
+   ],
+   "median_ae": 2.7,
+   "bias": -0.09,
+   "mape": 23.2,
+   "within_tolerance": 0.733,
+   "spread": null,
+   "cost_usd": 0.02138,
+   "seconds": 6.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 108.83,
+   "mae_ci": [
+    45.46,
+    176.34
+   ],
+   "median_ae": 31.9,
+   "bias": -7.39,
+   "mape": 20.2,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.02138,
+   "seconds": 6.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 9.84,
+   "mae_ci": [
+    3.24,
+    18.56
+   ],
+   "median_ae": 10.4,
+   "bias": 0.12,
+   "mape": 16.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.02581,
+   "seconds": 7.5
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.4,
+   "mae_ci": [
+    1.62,
+    13.76
+   ],
+   "median_ae": 4.0,
+   "bias": 1.76,
+   "mape": 27.3,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.02581,
+   "seconds": 7.5
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.64,
+   "mae_ci": [
+    1.08,
+    7.56
+   ],
+   "median_ae": 2.7,
+   "bias": 1.76,
+   "mape": 23.1,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.02581,
+   "seconds": 7.5
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 92.6,
+   "mae_ci": [
+    15.92,
+    193.76
+   ],
+   "median_ae": 31.9,
+   "bias": 23.36,
+   "mape": 20.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02581,
+   "seconds": 7.5
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.12,
+   "mae_ci": [
+    3.8,
+    27.36
+   ],
+   "median_ae": 8.4,
+   "bias": -3.68,
+   "mape": 22.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02528,
+   "seconds": 7.3
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.8,
+   "mae_ci": [
+    1.42,
+    15.54
+   ],
+   "median_ae": 6.1,
+   "bias": 1.16,
+   "mape": 30.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.02528,
+   "seconds": 7.3
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.06,
+   "mae_ci": [
+    1.86,
+    10.3
+   ],
+   "median_ae": 3.7,
+   "bias": 0.14,
+   "mape": 30.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02528,
+   "seconds": 7.3
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 122.28,
+   "mae_ci": [
+    5.12,
+    239.44
+   ],
+   "median_ae": 8.4,
+   "bias": -3.72,
+   "mape": 21.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02528,
+   "seconds": 7.3
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 17.76,
+   "mae_ci": [
+    5.04,
+    37.96
+   ],
+   "median_ae": 7.8,
+   "bias": -7.28,
+   "mape": 27.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01306,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.2,
+   "mae_ci": [
+    1.12,
+    6.2
+   ],
+   "median_ae": 2.6,
+   "bias": -0.44,
+   "mape": 11.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01306,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.3,
+   "mae_ci": [
+    0.6,
+    10.38
+   ],
+   "median_ae": 1.4,
+   "bias": -2.18,
+   "mape": 15.8,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01306,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "claude-opus-5.5+usda",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 111.6,
+   "mae_ci": [
+    31.66,
+    244.36
+   ],
+   "median_ae": 59.7,
+   "bias": -41.8,
+   "mape": 18.3,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01306,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 11.84,
+   "mae_ci": [
+    5.73,
+    20.15
+   ],
+   "median_ae": 5.5,
+   "bias": -2.83,
+   "mape": 22.2,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.02696,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.8,
+   "mae_ci": [
+    2.87,
+    9.56
+   ],
+   "median_ae": 2.4,
+   "bias": 1.51,
+   "mape": 22.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02696,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.9,
+   "mae_ci": [
+    2.42,
+    7.81
+   ],
+   "median_ae": 2.6,
+   "bias": 0.53,
+   "mape": 24.3,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.02696,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 110.36,
+   "mae_ci": [
+    49.43,
+    182.63
+   ],
+   "median_ae": 29.0,
+   "bias": 4.36,
+   "mape": 20.8,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.02696,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.82,
+   "mae_ci": [
+    3.4,
+    8.8
+   ],
+   "median_ae": 4.4,
+   "bias": 1.9,
+   "mape": 16.2,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.03061,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.3,
+   "mae_ci": [
+    0.72,
+    15.24
+   ],
+   "median_ae": 3.4,
+   "bias": 4.02,
+   "mape": 27.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03061,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.24,
+   "mae_ci": [
+    1.22,
+    9.14
+   ],
+   "median_ae": 2.6,
+   "bias": 3.4,
+   "mape": 26.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.03061,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 84.78,
+   "mae_ci": [
+    20.2,
+    195.24
+   ],
+   "median_ae": 36.0,
+   "bias": 57.38,
+   "mape": 21.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.03061,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.44,
+   "mae_ci": [
+    2.34,
+    28.24
+   ],
+   "median_ae": 6.9,
+   "bias": -3.48,
+   "mape": 23.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03119,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.6,
+   "mae_ci": [
+    0.76,
+    12.48
+   ],
+   "median_ae": 2.4,
+   "bias": 0.04,
+   "mape": 24.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03119,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.44,
+   "mae_ci": [
+    1.1,
+    10.02
+   ],
+   "median_ae": 3.3,
+   "bias": 0.6,
+   "mape": 25.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03119,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 126.28,
+   "mae_ci": [
+    11.96,
+    257.42
+   ],
+   "median_ae": 19.2,
+   "bias": -11.16,
+   "mape": 22.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03119,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 16.26,
+   "mae_ci": [
+    3.8,
+    35.2
+   ],
+   "median_ae": 5.5,
+   "bias": -6.9,
+   "mape": 26.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01908,
+   "seconds": 3.2
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.5,
+   "mae_ci": [
+    1.08,
+    8.2
+   ],
+   "median_ae": 1.9,
+   "bias": 0.46,
+   "mape": 15.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01908,
+   "seconds": 3.2
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.02,
+   "mae_ci": [
+    0.8,
+    11.5
+   ],
+   "median_ae": 1.4,
+   "bias": -2.42,
+   "mape": 20.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01908,
+   "seconds": 3.2
+  },
+  {
+   "estimator": "claude-opus-5.5+web",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 120.02,
+   "mae_ci": [
+    19.74,
+    257.24
+   ],
+   "median_ae": 29.0,
+   "bias": -33.14,
+   "mape": 18.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01908,
+   "seconds": 3.2
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 12.55,
+   "mae_ci": [
+    5.65,
+    21.47
+   ],
+   "median_ae": 4.4,
+   "bias": -3.5,
+   "mape": 21.6,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.01617,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.83,
+   "mae_ci": [
+    2.61,
+    9.24
+   ],
+   "median_ae": 2.2,
+   "bias": 1.41,
+   "mape": 22.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01617,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.54,
+   "mae_ci": [
+    2.09,
+    7.63
+   ],
+   "median_ae": 1.4,
+   "bias": -0.03,
+   "mape": 21.1,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.01617,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 116.95,
+   "mae_ci": [
+    56.43,
+    187.64
+   ],
+   "median_ae": 37.5,
+   "bias": -1.47,
+   "mape": 20.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01617,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.44,
+   "mae_ci": [
+    2.84,
+    12.76
+   ],
+   "median_ae": 6.4,
+   "bias": 0.08,
+   "mape": 15.0,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01953,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.48,
+   "mae_ci": [
+    0.14,
+    11.54
+   ],
+   "median_ae": 0.4,
+   "bias": 2.84,
+   "mape": 18.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01953,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 2.94,
+   "mae_ci": [
+    0.76,
+    6.24
+   ],
+   "median_ae": 1.6,
+   "bias": 2.5,
+   "mape": 18.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01953,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 81.48,
+   "mae_ci": [
+    17.9,
+    164.34
+   ],
+   "median_ae": 37.5,
+   "bias": 35.88,
+   "mape": 17.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01953,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.12,
+   "mae_ci": [
+    2.4,
+    30.28
+   ],
+   "median_ae": 4.4,
+   "bias": -6.0,
+   "mape": 21.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01959,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.54,
+   "mae_ci": [
+    1.84,
+    13.56
+   ],
+   "median_ae": 8.4,
+   "bias": 0.02,
+   "mape": 29.4,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.01959,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.24,
+   "mae_ci": [
+    0.42,
+    11.1
+   ],
+   "median_ae": 0.7,
+   "bias": -0.8,
+   "mape": 21.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01959,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 132.06,
+   "mae_ci": [
+    17.52,
+    262.42
+   ],
+   "median_ae": 55.2,
+   "bias": -27.02,
+   "mape": 23.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01959,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 17.1,
+   "mae_ci": [
+    1.92,
+    36.92
+   ],
+   "median_ae": 3.2,
+   "bias": -4.58,
+   "mape": 28.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00938,
+   "seconds": 4.9
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.48,
+   "mae_ci": [
+    0.56,
+    10.98
+   ],
+   "median_ae": 2.2,
+   "bias": 1.36,
+   "mape": 19.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00938,
+   "seconds": 4.9
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.44,
+   "mae_ci": [
+    0.82,
+    11.92
+   ],
+   "median_ae": 1.4,
+   "bias": -1.8,
+   "mape": 23.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00938,
+   "seconds": 4.9
+  },
+  {
+   "estimator": "claude-opus-5.5",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 137.32,
+   "mae_ci": [
+    13.12,
+    278.22
+   ],
+   "median_ae": 26.6,
+   "bias": -13.28,
+   "mape": 21.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00938,
+   "seconds": 4.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 12.69,
+   "mae_ci": [
+    5.26,
+    21.37
+   ],
+   "median_ae": 4.4,
+   "bias": -5.31,
+   "mape": 19.6,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.007,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.41,
+   "mae_ci": [
+    2.96,
+    7.77
+   ],
+   "median_ae": 4.1,
+   "bias": -1.81,
+   "mape": 20.8,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.007,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 3.72,
+   "mae_ci": [
+    1.93,
+    5.87
+   ],
+   "median_ae": 2.4,
+   "bias": -0.31,
+   "mape": 18.4,
+   "within_tolerance": 0.733,
+   "spread": null,
+   "cost_usd": 0.007,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 102.5,
+   "mae_ci": [
+    49.86,
+    165.18
+   ],
+   "median_ae": 53.4,
+   "bias": -38.74,
+   "mape": 17.5,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.007,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 10.28,
+   "mae_ci": [
+    1.92,
+    22.94
+   ],
+   "median_ae": 3.4,
+   "bias": -3.84,
+   "mape": 17.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00908,
+   "seconds": 3.4
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.18,
+   "mae_ci": [
+    2.56,
+    10.12
+   ],
+   "median_ae": 7.0,
+   "bias": -1.22,
+   "mape": 24.7,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00908,
+   "seconds": 3.4
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 2.52,
+   "mae_ci": [
+    0.64,
+    5.42
+   ],
+   "median_ae": 1.0,
+   "bias": 1.72,
+   "mape": 15.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00908,
+   "seconds": 3.4
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 94.02,
+   "mae_ci": [
+    21.68,
+    169.68
+   ],
+   "median_ae": 53.0,
+   "bias": -19.46,
+   "mape": 18.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00908,
+   "seconds": 3.4
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 14.52,
+   "mae_ci": [
+    3.5,
+    30.08
+   ],
+   "median_ae": 8.9,
+   "bias": -3.6,
+   "mape": 23.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00907,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.62,
+   "mae_ci": [
+    1.5,
+    9.8
+   ],
+   "median_ae": 6.2,
+   "bias": -1.3,
+   "mape": 22.4,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00907,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.4,
+   "mae_ci": [
+    1.94,
+    7.28
+   ],
+   "median_ae": 4.7,
+   "bias": -0.2,
+   "mape": 23.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00907,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 121.46,
+   "mae_ci": [
+    40.76,
+    227.76
+   ],
+   "median_ae": 84.0,
+   "bias": -26.9,
+   "mape": 22.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00907,
+   "seconds": 2.9
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.26,
+   "mae_ci": [
+    3.44,
+    30.56
+   ],
+   "median_ae": 4.4,
+   "bias": -8.5,
+   "mape": 18.8,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00286,
+   "seconds": 2.0
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.42,
+   "mae_ci": [
+    1.02,
+    9.26
+   ],
+   "median_ae": 2.9,
+   "bias": -2.9,
+   "mape": 15.4,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00286,
+   "seconds": 2.0
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.24,
+   "mae_ci": [
+    1.04,
+    9.82
+   ],
+   "median_ae": 1.8,
+   "bias": -2.44,
+   "mape": 16.5,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00286,
+   "seconds": 2.0
+  },
+  {
+   "estimator": "claude-sonnet-5.5",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 92.02,
+   "mae_ci": [
+    8.54,
+    237.88
+   ],
+   "median_ae": 14.2,
+   "bias": -69.86,
+   "mape": 11.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00286,
+   "seconds": 2.0
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 13.02,
+   "mae_ci": [
+    6.78,
+    20.33
+   ],
+   "median_ae": 9.8,
+   "bias": -5.93,
+   "mape": 22.4,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.00036,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.09,
+   "mae_ci": [
+    2.63,
+    7.86
+   ],
+   "median_ae": 2.0,
+   "bias": 2.03,
+   "mape": 21.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00036,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.99,
+   "mae_ci": [
+    2.75,
+    7.52
+   ],
+   "median_ae": 2.4,
+   "bias": 1.42,
+   "mape": 27.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00036,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 112.93,
+   "mae_ci": [
+    69.77,
+    159.99
+   ],
+   "median_ae": 105.1,
+   "bias": 0.21,
+   "mape": 23.3,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.00036,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 12.4,
+   "mae_ci": [
+    3.08,
+    24.22
+   ],
+   "median_ae": 11.8,
+   "bias": -5.44,
+   "mape": 21.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00034,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.2,
+   "mae_ci": [
+    0.74,
+    12.34
+   ],
+   "median_ae": 1.5,
+   "bias": 0.6,
+   "mape": 25.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00034,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.44,
+   "mae_ci": [
+    0.8,
+    9.56
+   ],
+   "median_ae": 2.0,
+   "bias": 3.64,
+   "mape": 27.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00034,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 114.52,
+   "mae_ci": [
+    35.0,
+    195.66
+   ],
+   "median_ae": 138.1,
+   "bias": -1.8,
+   "mape": 24.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00034,
+   "seconds": 7.2
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 12.64,
+   "mae_ci": [
+    2.82,
+    28.38
+   ],
+   "median_ae": 4.3,
+   "bias": -6.52,
+   "mape": 21.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 10.6
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.58,
+   "mae_ci": [
+    1.8,
+    9.36
+   ],
+   "median_ae": 6.0,
+   "bias": 3.18,
+   "mape": 24.2,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 10.6
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.68,
+   "mae_ci": [
+    1.5,
+    9.98
+   ],
+   "median_ae": 2.5,
+   "bias": 0.84,
+   "mape": 28.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 10.6
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 120.46,
+   "mae_ci": [
+    33.04,
+    208.58
+   ],
+   "median_ae": 105.1,
+   "bias": 5.9,
+   "mape": 25.7,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 10.6
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 14.02,
+   "mae_ci": [
+    4.5,
+    26.9
+   ],
+   "median_ae": 9.8,
+   "bias": -5.82,
+   "mape": 23.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00015,
+   "seconds": 3.1
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.5,
+   "mae_ci": [
+    0.8,
+    6.86
+   ],
+   "median_ae": 2.0,
+   "bias": 2.3,
+   "mape": 14.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00015,
+   "seconds": 3.1
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.86,
+   "mae_ci": [
+    1.16,
+    9.16
+   ],
+   "median_ae": 2.0,
+   "bias": -0.22,
+   "mape": 27.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00015,
+   "seconds": 3.1
+  },
+  {
+   "estimator": "deepseek-v4.1-flash-1214",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 103.82,
+   "mae_ci": [
+    35.16,
+    174.42
+   ],
+   "median_ae": 54.6,
+   "bias": -3.46,
+   "mape": 20.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00015,
+   "seconds": 3.1
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 12.32,
+   "mae_ci": [
+    5.91,
+    20.2
+   ],
+   "median_ae": 5.8,
+   "bias": -4.33,
+   "mape": 23.3,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.01924,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 6.74,
+   "mae_ci": [
+    3.89,
+    9.83
+   ],
+   "median_ae": 5.1,
+   "bias": 1.61,
+   "mape": 27.4,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.01924,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.55,
+   "mae_ci": [
+    2.67,
+    6.62
+   ],
+   "median_ae": 4.0,
+   "bias": 1.7,
+   "mape": 27.5,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.01924,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 120.61,
+   "mae_ci": [
+    67.47,
+    176.22
+   ],
+   "median_ae": 64.4,
+   "bias": 3.93,
+   "mape": 24.7,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.01924,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 8.84,
+   "mae_ci": [
+    1.88,
+    20.5
+   ],
+   "median_ae": 3.2,
+   "bias": -4.8,
+   "mape": 17.8,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01928,
+   "seconds": 13.7
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.86,
+   "mae_ci": [
+    1.54,
+    11.16
+   ],
+   "median_ae": 3.1,
+   "bias": 0.5,
+   "mape": 23.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01928,
+   "seconds": 13.7
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 2.94,
+   "mae_ci": [
+    1.28,
+    4.8
+   ],
+   "median_ae": 2.0,
+   "bias": 2.14,
+   "mape": 18.5,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01928,
+   "seconds": 13.7
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 89.3,
+   "mae_ci": [
+    15.54,
+    165.08
+   ],
+   "median_ae": 19.5,
+   "bias": -6.14,
+   "mape": 16.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01928,
+   "seconds": 13.7
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 9.48,
+   "mae_ci": [
+    2.2,
+    19.74
+   ],
+   "median_ae": 3.4,
+   "bias": -2.84,
+   "mape": 19.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01903,
+   "seconds": 14.9
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.76,
+   "mae_ci": [
+    2.94,
+    13.56
+   ],
+   "median_ae": 5.1,
+   "bias": 1.72,
+   "mape": 31.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.01903,
+   "seconds": 14.9
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.94,
+   "mae_ci": [
+    1.72,
+    6.22
+   ],
+   "median_ae": 4.0,
+   "bias": 2.26,
+   "mape": 24.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01903,
+   "seconds": 14.9
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 112.16,
+   "mae_ci": [
+    25.78,
+    202.62
+   ],
+   "median_ae": 64.4,
+   "bias": 13.16,
+   "mape": 23.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01903,
+   "seconds": 14.9
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 18.64,
+   "mae_ci": [
+    5.8,
+    35.64
+   ],
+   "median_ae": 9.2,
+   "bias": -5.36,
+   "mape": 32.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01941,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.6,
+   "mae_ci": [
+    2.12,
+    11.14
+   ],
+   "median_ae": 10.0,
+   "bias": 2.6,
+   "mape": 27.0,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.01941,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.78,
+   "mae_ci": [
+    2.62,
+    11.68
+   ],
+   "median_ae": 7.0,
+   "bias": 0.7,
+   "mape": 39.5,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.01941,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-carbon",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 160.36,
+   "mae_ci": [
+    65.74,
+    268.66
+   ],
+   "median_ae": 158.3,
+   "bias": 4.76,
+   "mape": 34.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.01941,
+   "seconds": 14.0
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 14.09,
+   "mae_ci": [
+    8.04,
+    21.42
+   ],
+   "median_ae": 10.9,
+   "bias": -3.94,
+   "mape": 29.7,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.01048,
+   "seconds": 7.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 6.82,
+   "mae_ci": [
+    3.23,
+    10.85
+   ],
+   "median_ae": 3.1,
+   "bias": 3.21,
+   "mape": 28.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01048,
+   "seconds": 7.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.87,
+   "mae_ci": [
+    3.49,
+    8.49
+   ],
+   "median_ae": 4.2,
+   "bias": 1.55,
+   "mape": 31.5,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.01048,
+   "seconds": 7.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 133.26,
+   "mae_ci": [
+    73.97,
+    198.52
+   ],
+   "median_ae": 72.0,
+   "bias": 19.31,
+   "mape": 28.0,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.01048,
+   "seconds": 7.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.26,
+   "mae_ci": [
+    1.76,
+    14.14
+   ],
+   "median_ae": 3.4,
+   "bias": -1.46,
+   "mape": 17.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01025,
+   "seconds": 7.7
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.12,
+   "mae_ci": [
+    0.74,
+    15.86
+   ],
+   "median_ae": 1.5,
+   "bias": 4.24,
+   "mape": 26.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01025,
+   "seconds": 7.7
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.72,
+   "mae_ci": [
+    1.24,
+    9.02
+   ],
+   "median_ae": 4.0,
+   "bias": 4.68,
+   "mape": 27.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01025,
+   "seconds": 7.7
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 79.92,
+   "mae_ci": [
+    9.34,
+    203.28
+   ],
+   "median_ae": 12.5,
+   "bias": 51.04,
+   "mape": 18.2,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01025,
+   "seconds": 7.7
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 15.36,
+   "mae_ci": [
+    4.7,
+    29.16
+   ],
+   "median_ae": 12.9,
+   "bias": -1.96,
+   "mape": 31.4,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.01316,
+   "seconds": 9.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.6,
+   "mae_ci": [
+    0.78,
+    13.96
+   ],
+   "median_ae": 2.6,
+   "bias": 2.56,
+   "mape": 26.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01316,
+   "seconds": 9.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.14,
+   "mae_ci": [
+    1.12,
+    9.16
+   ],
+   "median_ae": 4.2,
+   "bias": 0.86,
+   "mape": 24.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01316,
+   "seconds": 9.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 140.6,
+   "mae_ci": [
+    32.12,
+    249.08
+   ],
+   "median_ae": 72.0,
+   "bias": 18.64,
+   "mape": 26.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01316,
+   "seconds": 9.8
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 19.64,
+   "mae_ci": [
+    7.58,
+    35.48
+   ],
+   "median_ae": 19.7,
+   "bias": -8.4,
+   "mape": 40.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00803,
+   "seconds": 6.5
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.74,
+   "mae_ci": [
+    3.32,
+    12.16
+   ],
+   "median_ae": 8.0,
+   "bias": 2.82,
+   "mape": 32.5,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00803,
+   "seconds": 6.5
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.76,
+   "mae_ci": [
+    3.16,
+    12.92
+   ],
+   "median_ae": 6.4,
+   "bias": -0.88,
+   "mape": 42.3,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00803,
+   "seconds": 6.5
+  },
+  {
+   "estimator": "gemini-4-hydrogen",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 179.26,
+   "mae_ci": [
+    93.42,
+    271.44
+   ],
+   "median_ae": 151.8,
+   "bias": -11.74,
+   "mape": 38.7,
+   "within_tolerance": 0.2,
+   "spread": null,
+   "cost_usd": 0.00803,
+   "seconds": 6.5
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 12.76,
+   "mae_ci": [
+    6.22,
+    20.77
+   ],
+   "median_ae": 4.9,
+   "bias": -4.07,
+   "mape": 21.9,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.05524,
+   "seconds": 39.3
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.83,
+   "mae_ci": [
+    3.29,
+    8.72
+   ],
+   "median_ae": 3.6,
+   "bias": 2.23,
+   "mape": 24.4,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.05524,
+   "seconds": 39.3
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.43,
+   "mae_ci": [
+    3.33,
+    7.67
+   ],
+   "median_ae": 4.7,
+   "bias": 1.71,
+   "mape": 30.3,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.05524,
+   "seconds": 39.3
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 114.85,
+   "mae_ci": [
+    62.69,
+    167.94
+   ],
+   "median_ae": 74.2,
+   "bias": 10.6,
+   "mape": 24.3,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.05524,
+   "seconds": 39.3
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.68,
+   "mae_ci": [
+    2.52,
+    16.88
+   ],
+   "median_ae": 3.4,
+   "bias": -3.16,
+   "mape": 12.0,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.06147,
+   "seconds": 43.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.86,
+   "mae_ci": [
+    1.32,
+    10.14
+   ],
+   "median_ae": 3.0,
+   "bias": 2.22,
+   "mape": 20.8,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.06147,
+   "seconds": 43.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.06,
+   "mae_ci": [
+    1.1,
+    7.04
+   ],
+   "median_ae": 2.5,
+   "bias": 4.06,
+   "mape": 25.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.06147,
+   "seconds": 43.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 73.74,
+   "mae_ci": [
+    23.8,
+    133.02
+   ],
+   "median_ae": 46.6,
+   "bias": 23.58,
+   "mape": 16.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.06147,
+   "seconds": 43.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 14.6,
+   "mae_ci": [
+    3.54,
+    30.28
+   ],
+   "median_ae": 5.1,
+   "bias": -3.6,
+   "mape": 26.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.05903,
+   "seconds": 42.1
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.0,
+   "mae_ci": [
+    2.4,
+    12.54
+   ],
+   "median_ae": 5.4,
+   "bias": 2.08,
+   "mape": 28.8,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.05903,
+   "seconds": 42.1
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.82,
+   "mae_ci": [
+    2.02,
+    10.08
+   ],
+   "median_ae": 4.7,
+   "bias": 0.98,
+   "mape": 29.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.05903,
+   "seconds": 42.1
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 132.8,
+   "mae_ci": [
+    22.8,
+    242.8
+   ],
+   "median_ae": 74.2,
+   "bias": 8.24,
+   "mape": 27.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.05903,
+   "seconds": 42.1
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 16.0,
+   "mae_ci": [
+    4.44,
+    32.54
+   ],
+   "median_ae": 6.0,
+   "bias": -5.44,
+   "mape": 26.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.04522,
+   "seconds": 31.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.62,
+   "mae_ci": [
+    1.66,
+    10.02
+   ],
+   "median_ae": 6.9,
+   "bias": 2.38,
+   "mape": 23.7,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.04522,
+   "seconds": 31.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.4,
+   "mae_ci": [
+    2.32,
+    10.98
+   ],
+   "median_ae": 5.5,
+   "bias": 0.08,
+   "mape": 35.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.04522,
+   "seconds": 31.0
+  },
+  {
+   "estimator": "gemini-4-neon+usda",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 138.02,
+   "mae_ci": [
+    49.88,
+    231.1
+   ],
+   "median_ae": 158.5,
+   "bias": -0.02,
+   "mape": 29.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.04522,
+   "seconds": 31.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 14.13,
+   "mae_ci": [
+    7.23,
+    22.92
+   ],
+   "median_ae": 6.4,
+   "bias": -5.31,
+   "mape": 26.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03311,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 6.02,
+   "mae_ci": [
+    3.47,
+    8.96
+   ],
+   "median_ae": 4.0,
+   "bias": 2.02,
+   "mape": 25.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03311,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.5,
+   "mae_ci": [
+    3.35,
+    7.98
+   ],
+   "median_ae": 3.6,
+   "bias": 1.33,
+   "mape": 31.3,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.03311,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 125.49,
+   "mae_ci": [
+    71.61,
+    178.97
+   ],
+   "median_ae": 82.7,
+   "bias": 2.23,
+   "mape": 26.7,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.03311,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 9.64,
+   "mae_ci": [
+    1.72,
+    23.3
+   ],
+   "median_ae": 2.4,
+   "bias": -5.48,
+   "mape": 15.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.0354,
+   "seconds": 18.8
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.56,
+   "mae_ci": [
+    1.68,
+    11.46
+   ],
+   "median_ae": 4.0,
+   "bias": 3.08,
+   "mape": 23.9,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.0354,
+   "seconds": 18.8
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.68,
+   "mae_ci": [
+    1.1,
+    7.16
+   ],
+   "median_ae": 3.5,
+   "bias": 3.28,
+   "mape": 25.2,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.0354,
+   "seconds": 18.8
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 95.76,
+   "mae_ci": [
+    19.8,
+    173.74
+   ],
+   "median_ae": 62.4,
+   "bias": 18.92,
+   "mape": 20.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0354,
+   "seconds": 18.8
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.56,
+   "mae_ci": [
+    3.2,
+    27.88
+   ],
+   "median_ae": 6.4,
+   "bias": -3.56,
+   "mape": 26.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03889,
+   "seconds": 24.2
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.14,
+   "mae_ci": [
+    2.9,
+    11.44
+   ],
+   "median_ae": 6.7,
+   "bias": 1.18,
+   "mape": 28.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.03889,
+   "seconds": 24.2
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.64,
+   "mae_ci": [
+    2.0,
+    9.7
+   ],
+   "median_ae": 3.6,
+   "bias": 0.8,
+   "mape": 28.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03889,
+   "seconds": 24.2
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 127.02,
+   "mae_ci": [
+    22.34,
+    232.7
+   ],
+   "median_ae": 82.7,
+   "bias": -0.42,
+   "mape": 25.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.03889,
+   "seconds": 24.2
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 19.18,
+   "mae_ci": [
+    6.72,
+    33.76
+   ],
+   "median_ae": 15.4,
+   "bias": -6.9,
+   "mape": 37.0,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.02505,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.36,
+   "mae_ci": [
+    1.14,
+    10.16
+   ],
+   "median_ae": 3.9,
+   "bias": 1.8,
+   "mape": 23.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02505,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.18,
+   "mae_ci": [
+    2.68,
+    12.14
+   ],
+   "median_ae": 5.0,
+   "bias": -0.1,
+   "mape": 39.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.02505,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gemini-4-neon",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 153.68,
+   "mae_ci": [
+    72.52,
+    243.26
+   ],
+   "median_ae": 167.2,
+   "bias": -11.8,
+   "mape": 33.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.02505,
+   "seconds": 20.0
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 13.31,
+   "mae_ci": [
+    7.81,
+    19.39
+   ],
+   "median_ae": 7.1,
+   "bias": -1.98,
+   "mape": 28.3,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.00046,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 8.44,
+   "mae_ci": [
+    5.02,
+    12.11
+   ],
+   "median_ae": 9.0,
+   "bias": 3.19,
+   "mape": 33.7,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00046,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.64,
+   "mae_ci": [
+    3.3,
+    8.39
+   ],
+   "median_ae": 5.2,
+   "bias": 3.19,
+   "mape": 31.5,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.00046,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 135.67,
+   "mae_ci": [
+    81.82,
+    196.29
+   ],
+   "median_ae": 90.0,
+   "bias": 33.51,
+   "mape": 29.7,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.00046,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 10.66,
+   "mae_ci": [
+    4.46,
+    16.88
+   ],
+   "median_ae": 6.5,
+   "bias": 2.66,
+   "mape": 28.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 10.32,
+   "mae_ci": [
+    3.4,
+    17.56
+   ],
+   "median_ae": 12.1,
+   "bias": 5.48,
+   "mape": 40.3,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.7,
+   "mae_ci": [
+    2.74,
+    13.6
+   ],
+   "median_ae": 5.7,
+   "bias": 7.7,
+   "mape": 42.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 121.36,
+   "mae_ci": [
+    47.36,
+    242.14
+   ],
+   "median_ae": 76.5,
+   "bias": 90.76,
+   "mape": 28.4,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00058,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 12.14,
+   "mae_ci": [
+    2.9,
+    23.86
+   ],
+   "median_ae": 7.1,
+   "bias": -2.38,
+   "mape": 21.6,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0006,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 9.34,
+   "mae_ci": [
+    3.74,
+    16.7
+   ],
+   "median_ae": 9.0,
+   "bias": 3.7,
+   "mape": 39.7,
+   "within_tolerance": 0.2,
+   "spread": null,
+   "cost_usd": 0.0006,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.1,
+   "mae_ci": [
+    1.34,
+    9.62
+   ],
+   "median_ae": 5.0,
+   "bias": 2.7,
+   "mape": 30.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0006,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 149.66,
+   "mae_ci": [
+    51.48,
+    257.78
+   ],
+   "median_ae": 135.7,
+   "bias": 34.58,
+   "mape": 35.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.0006,
+   "seconds": 4.6
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 17.14,
+   "mae_ci": [
+    5.9,
+    29.84
+   ],
+   "median_ae": 17.1,
+   "bias": -6.22,
+   "mape": 35.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00021,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.66,
+   "mae_ci": [
+    1.94,
+    9.78
+   ],
+   "median_ae": 3.2,
+   "bias": 0.38,
+   "mape": 21.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00021,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.12,
+   "mae_ci": [
+    1.32,
+    6.92
+   ],
+   "median_ae": 5.2,
+   "bias": -0.84,
+   "mape": 21.8,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00021,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6-luna",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 135.98,
+   "mae_ci": [
+    46.34,
+    232.52
+   ],
+   "median_ae": 117.1,
+   "bias": -24.82,
+   "mape": 25.5,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00021,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 15.26,
+   "mae_ci": [
+    8.81,
+    23.07
+   ],
+   "median_ae": 11.7,
+   "bias": 0.25,
+   "mape": 29.6,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.00412,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 6.9,
+   "mae_ci": [
+    4.18,
+    9.77
+   ],
+   "median_ae": 6.3,
+   "bias": 3.69,
+   "mape": 28.9,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.00412,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 6.05,
+   "mae_ci": [
+    3.89,
+    8.45
+   ],
+   "median_ae": 5.0,
+   "bias": 2.43,
+   "mape": 34.0,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.00412,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 142.29,
+   "mae_ci": [
+    89.54,
+    199.45
+   ],
+   "median_ae": 115.1,
+   "bias": 43.87,
+   "mape": 31.7,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00412,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 10.64,
+   "mae_ci": [
+    7.06,
+    14.28
+   ],
+   "median_ae": 11.7,
+   "bias": 4.24,
+   "mape": 28.8,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.0053,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.76,
+   "mae_ci": [
+    1.42,
+    11.9
+   ],
+   "median_ae": 2.7,
+   "bias": 5.76,
+   "mape": 25.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0053,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.84,
+   "mae_ci": [
+    2.96,
+    8.84
+   ],
+   "median_ae": 6.5,
+   "bias": 5.84,
+   "mape": 37.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.0053,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 102.56,
+   "mae_ci": [
+    40.62,
+    187.4
+   ],
+   "median_ae": 97.1,
+   "bias": 92.16,
+   "mape": 27.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0053,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 18.0,
+   "mae_ci": [
+    4.7,
+    35.88
+   ],
+   "median_ae": 14.7,
+   "bias": -2.12,
+   "mape": 29.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.0051,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 8.22,
+   "mae_ci": [
+    3.46,
+    12.96
+   ],
+   "median_ae": 7.9,
+   "bias": 3.82,
+   "mape": 33.7,
+   "within_tolerance": 0.2,
+   "spread": null,
+   "cost_usd": 0.0051,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.1,
+   "mae_ci": [
+    2.3,
+    12.78
+   ],
+   "median_ae": 4.3,
+   "bias": 0.7,
+   "mape": 35.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0051,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 174.38,
+   "mae_ci": [
+    67.78,
+    298.96
+   ],
+   "median_ae": 132.7,
+   "bias": 28.7,
+   "mape": 36.2,
+   "within_tolerance": 0.2,
+   "spread": null,
+   "cost_usd": 0.0051,
+   "seconds": 5.8
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 17.14,
+   "mae_ci": [
+    3.48,
+    32.78
+   ],
+   "median_ae": 5.1,
+   "bias": -1.38,
+   "mape": 31.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00195,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.72,
+   "mae_ci": [
+    2.08,
+    11.36
+   ],
+   "median_ae": 4.8,
+   "bias": 1.48,
+   "mape": 27.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00195,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.22,
+   "mae_ci": [
+    1.9,
+    8.76
+   ],
+   "median_ae": 4.1,
+   "bias": 0.74,
+   "mape": 28.8,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00195,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6.1-terra",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 149.92,
+   "mae_ci": [
+    59.72,
+    248.18
+   ],
+   "median_ae": 153.8,
+   "bias": 10.76,
+   "mape": 31.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00195,
+   "seconds": 5.1
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 13.57,
+   "mae_ci": [
+    7.28,
+    21.73
+   ],
+   "median_ae": 6.6,
+   "bias": -4.59,
+   "mape": 22.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01101,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.25,
+   "mae_ci": [
+    3.09,
+    7.63
+   ],
+   "median_ae": 3.9,
+   "bias": 0.67,
+   "mape": 21.3,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.01101,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.56,
+   "mae_ci": [
+    2.49,
+    7.03
+   ],
+   "median_ae": 4.0,
+   "bias": 0.87,
+   "mape": 24.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01101,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 113.97,
+   "mae_ci": [
+    64.6,
+    171.71
+   ],
+   "median_ae": 90.3,
+   "bias": -8.85,
+   "mape": 23.3,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.01101,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.2,
+   "mae_ci": [
+    2.72,
+    14.16
+   ],
+   "median_ae": 4.3,
+   "bias": -0.8,
+   "mape": 11.0,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01329,
+   "seconds": 11.6
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.5,
+   "mae_ci": [
+    1.2,
+    9.5
+   ],
+   "median_ae": 3.0,
+   "bias": 1.82,
+   "mape": 18.9,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01329,
+   "seconds": 11.6
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.52,
+   "mae_ci": [
+    0.3,
+    8.18
+   ],
+   "median_ae": 1.3,
+   "bias": 3.52,
+   "mape": 22.9,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.01329,
+   "seconds": 11.6
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 70.06,
+   "mae_ci": [
+    15.18,
+    137.38
+   ],
+   "median_ae": 38.6,
+   "bias": 27.26,
+   "mape": 15.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01329,
+   "seconds": 11.6
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.38,
+   "mae_ci": [
+    3.76,
+    29.0
+   ],
+   "median_ae": 5.3,
+   "bias": -4.26,
+   "mape": 21.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01352,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.9,
+   "mae_ci": [
+    1.44,
+    9.12
+   ],
+   "median_ae": 3.9,
+   "bias": 1.66,
+   "mape": 20.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01352,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.24,
+   "mae_ci": [
+    1.08,
+    7.4
+   ],
+   "median_ae": 4.0,
+   "bias": 1.0,
+   "mape": 21.1,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01352,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 110.62,
+   "mae_ci": [
+    29.0,
+    203.52
+   ],
+   "median_ae": 58.7,
+   "bias": 1.9,
+   "mape": 21.9,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.01352,
+   "seconds": 10.7
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 20.12,
+   "mae_ci": [
+    7.92,
+    37.64
+   ],
+   "median_ae": 20.6,
+   "bias": -8.72,
+   "mape": 34.6,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00623,
+   "seconds": 10.5
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.34,
+   "mae_ci": [
+    2.68,
+    9.88
+   ],
+   "median_ae": 6.3,
+   "bias": -1.46,
+   "mape": 24.8,
+   "within_tolerance": 0.2,
+   "spread": null,
+   "cost_usd": 0.00623,
+   "seconds": 10.5
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.92,
+   "mae_ci": [
+    1.54,
+    10.9
+   ],
+   "median_ae": 6.5,
+   "bias": -1.92,
+   "mape": 29.0,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00623,
+   "seconds": 10.5
+  },
+  {
+   "estimator": "gpt-6.2-sol+usda",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 161.22,
+   "mae_ci": [
+    73.54,
+    283.0
+   ],
+   "median_ae": 173.5,
+   "bias": -55.7,
+   "mape": 32.1,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00623,
+   "seconds": 10.5
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 14.48,
+   "mae_ci": [
+    7.76,
+    23.16
+   ],
+   "median_ae": 8.4,
+   "bias": -4.81,
+   "mape": 24.7,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00832,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.97,
+   "mae_ci": [
+    2.71,
+    7.42
+   ],
+   "median_ae": 3.9,
+   "bias": 1.09,
+   "mape": 20.0,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.00832,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.39,
+   "mae_ci": [
+    2.57,
+    6.54
+   ],
+   "median_ae": 4.0,
+   "bias": 0.63,
+   "mape": 21.8,
+   "within_tolerance": 0.667,
+   "spread": null,
+   "cost_usd": 0.00832,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 116.74,
+   "mae_ci": [
+    68.21,
+    175.93
+   ],
+   "median_ae": 88.0,
+   "bias": -6.94,
+   "mape": 23.2,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00832,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 9.34,
+   "mae_ci": [
+    3.04,
+    18.96
+   ],
+   "median_ae": 8.4,
+   "bias": -1.18,
+   "mape": 14.5,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.18,
+   "mae_ci": [
+    0.18,
+    8.74
+   ],
+   "median_ae": 0.9,
+   "bias": 2.74,
+   "mape": 14.2,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.1,
+   "mae_ci": [
+    0.9,
+    5.32
+   ],
+   "median_ae": 3.7,
+   "bias": 3.1,
+   "mape": 17.0,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 68.02,
+   "mae_ci": [
+    17.18,
+    131.78
+   ],
+   "median_ae": 38.5,
+   "bias": 32.34,
+   "mape": 15.1,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.8
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 14.12,
+   "mae_ci": [
+    3.4,
+    29.76
+   ],
+   "median_ae": 8.4,
+   "bias": -4.28,
+   "mape": 24.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00971,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.22,
+   "mae_ci": [
+    2.42,
+    10.2
+   ],
+   "median_ae": 4.3,
+   "bias": 1.82,
+   "mape": 24.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00971,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.76,
+   "mae_ci": [
+    1.46,
+    8.24
+   ],
+   "median_ae": 4.7,
+   "bias": 0.72,
+   "mape": 23.5,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00971,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 131.5,
+   "mae_ci": [
+    41.94,
+    242.34
+   ],
+   "median_ae": 87.5,
+   "bias": 2.14,
+   "mape": 25.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00971,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 19.98,
+   "mae_ci": [
+    7.96,
+    38.12
+   ],
+   "median_ae": 18.8,
+   "bias": -8.98,
+   "mape": 35.0,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00558,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.5,
+   "mae_ci": [
+    2.46,
+    8.94
+   ],
+   "median_ae": 4.9,
+   "bias": -1.3,
+   "mape": 21.3,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00558,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.32,
+   "mae_ci": [
+    1.26,
+    10.0
+   ],
+   "median_ae": 4.9,
+   "bias": -1.92,
+   "mape": 25.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00558,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol+web",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 150.7,
+   "mae_ci": [
+    63.6,
+    273.96
+   ],
+   "median_ae": 138.9,
+   "bias": -55.3,
+   "mape": 29.4,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00558,
+   "seconds": 4.4
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "all",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 13.35,
+   "mae_ci": [
+    7.19,
+    21.25
+   ],
+   "median_ae": 8.4,
+   "bias": -4.37,
+   "mape": 23.1,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.0074,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "all",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 5.14,
+   "mae_ci": [
+    2.77,
+    7.63
+   ],
+   "median_ae": 4.1,
+   "bias": 1.03,
+   "mape": 21.1,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.0074,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "all",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 4.49,
+   "mae_ci": [
+    2.73,
+    6.37
+   ],
+   "median_ae": 5.2,
+   "bias": 1.21,
+   "mape": 24.8,
+   "within_tolerance": 0.467,
+   "spread": null,
+   "cost_usd": 0.0074,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "all",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 15,
+   "missing": 0,
+   "mae": 112.19,
+   "mae_ci": [
+    65.64,
+    167.58
+   ],
+   "median_ae": 89.0,
+   "bias": -3.31,
+   "mape": 23.0,
+   "within_tolerance": 0.533,
+   "spread": null,
+   "cost_usd": 0.0074,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 7.52,
+   "mae_ci": [
+    2.0,
+    15.56
+   ],
+   "median_ae": 7.4,
+   "bias": -0.88,
+   "mape": 12.6,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.0096,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.98,
+   "mae_ci": [
+    0.56,
+    9.34
+   ],
+   "median_ae": 1.0,
+   "bias": 1.94,
+   "mape": 17.1,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.0096,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 3.44,
+   "mae_ci": [
+    0.48,
+    6.4
+   ],
+   "median_ae": 1.0,
+   "bias": 3.44,
+   "mape": 22.0,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.0096,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 63.3,
+   "mae_ci": [
+    11.14,
+    130.86
+   ],
+   "median_ae": 23.5,
+   "bias": 27.7,
+   "mape": 13.7,
+   "within_tolerance": 0.8,
+   "spread": null,
+   "cost_usd": 0.0096,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo_text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 13.9,
+   "mae_ci": [
+    3.96,
+    29.66
+   ],
+   "median_ae": 10.4,
+   "bias": -3.9,
+   "mape": 23.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo_text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 6.22,
+   "mae_ci": [
+    1.62,
+    11.06
+   ],
+   "median_ae": 5.4,
+   "bias": 2.22,
+   "mape": 25.3,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo_text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.16,
+   "mae_ci": [
+    1.88,
+    8.44
+   ],
+   "median_ae": 5.2,
+   "bias": 1.52,
+   "mape": 27.3,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "photo_text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 132.22,
+   "mae_ci": [
+    44.42,
+    235.46
+   ],
+   "median_ae": 70.5,
+   "bias": 10.46,
+   "mape": 26.4,
+   "within_tolerance": 0.6,
+   "spread": null,
+   "cost_usd": 0.00966,
+   "seconds": 4.7
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "text",
+   "target": "carbs",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 18.64,
+   "mae_ci": [
+    7.88,
+    34.86
+   ],
+   "median_ae": 17.4,
+   "bias": -8.32,
+   "mape": 32.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00295,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "text",
+   "target": "fat",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 5.22,
+   "mae_ci": [
+    2.12,
+    8.32
+   ],
+   "median_ae": 5.6,
+   "bias": -1.06,
+   "mape": 21.0,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00295,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "text",
+   "target": "protein",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 4.88,
+   "mae_ci": [
+    1.62,
+    8.6
+   ],
+   "median_ae": 5.3,
+   "bias": -1.32,
+   "mape": 24.9,
+   "within_tolerance": 0.4,
+   "spread": null,
+   "cost_usd": 0.00295,
+   "seconds": 4.0
+  },
+  {
+   "estimator": "gpt-6.2-sol",
+   "mode": "text",
+   "target": "kcal",
+   "meals": 5,
+   "estimates": 5,
+   "missing": 0,
+   "mae": 141.06,
+   "mae_ci": [
+    60.62,
+    240.64
+   ],
+   "median_ae": 122.0,
+   "bias": -48.1,
+   "mape": 29.1,
+   "within_tolerance": 0.2,
+   "spread": null,
+   "cost_usd": 0.00295,
+   "seconds": 4.0
+  }
+ ],
  "meal_results": [
   {
    "id": "2026-12-06-brotzeit-salami-cheddar",
@@ -58,7 +4971,308 @@
     "protein": 21.2,
     "kcal": 498.1
    },
-   "estimates": {}
+   "estimates": {
+    "claude-haiku-5.5": {
+     "text": {
+      "carbs": 30.0,
+      "fat": 30.0,
+      "protein": 24.0,
+      "kcal": 486.0
+     },
+     "photo": {
+      "carbs": 37.0,
+      "fat": 43.0,
+      "protein": 32.0,
+      "kcal": 663.0
+     },
+     "photo_text": {
+      "carbs": 44.0,
+      "fat": 39.0,
+      "protein": 27.0,
+      "kcal": 635.0
+     }
+    },
+    "claude-opus-5.5+usda": {
+     "text": {
+      "carbs": 36.7,
+      "fat": 30.7,
+      "protein": 22.6,
+      "kcal": 513.5
+     },
+     "photo": {
+      "carbs": 52.0,
+      "fat": 48.5,
+      "protein": 32.0,
+      "kcal": 772.5
+     },
+     "photo_text": {
+      "carbs": 52.0,
+      "fat": 50.5,
+      "protein": 33.0,
+      "kcal": 794.5
+     }
+    },
+    "claude-opus-5.5+web": {
+     "text": {
+      "carbs": 38.0,
+      "fat": 30.0,
+      "protein": 22.0,
+      "kcal": 510.0
+     },
+     "photo_text": {
+      "carbs": 57.0,
+      "fat": 44.0,
+      "protein": 32.0,
+      "kcal": 752.0
+     },
+     "photo": {
+      "carbs": 51.5,
+      "fat": 50.5,
+      "protein": 34.5,
+      "kcal": 798.5
+     }
+    },
+    "claude-opus-5.5": {
+     "photo": {
+      "carbs": 50.0,
+      "fat": 46.0,
+      "protein": 30.0,
+      "kcal": 734.0
+     },
+     "text": {
+      "carbs": 40.4,
+      "fat": 30.3,
+      "protein": 22.6,
+      "kcal": 524.7
+     },
+     "photo_text": {
+      "carbs": 51.5,
+      "fat": 47.0,
+      "protein": 31.0,
+      "kcal": 753.0
+     }
+    },
+    "claude-sonnet-5.5": {
+     "text": {
+      "carbs": 36.5,
+      "fat": 29.0,
+      "protein": 23.0,
+      "kcal": 499.0
+     },
+     "photo_text": {
+      "carbs": 49.0,
+      "fat": 38.5,
+      "protein": 27.0,
+      "kcal": 650.5
+     },
+     "photo": {
+      "carbs": 51.0,
+      "fat": 40.5,
+      "protein": 29.0,
+      "kcal": 684.5
+     }
+    },
+    "deepseek-v4.1-flash-1214": {
+     "text": {
+      "carbs": 30.3,
+      "fat": 27.1,
+      "protein": 19.6,
+      "kcal": 443.5
+     },
+     "photo": {
+      "carbs": 56.0,
+      "fat": 44.0,
+      "protein": 35.0,
+      "kcal": 760.0
+     },
+     "photo_text": {
+      "carbs": 51.1,
+      "fat": 39.8,
+      "protein": 32.6,
+      "kcal": 693.0
+     }
+    },
+    "gemini-4-carbon": {
+     "photo_text": {
+      "carbs": 52.0,
+      "fat": 47.0,
+      "protein": 29.0,
+      "kcal": 747.0
+     },
+     "text": {
+      "carbs": 30.9,
+      "fat": 28.3,
+      "protein": 20.1,
+      "kcal": 458.7
+     },
+     "photo": {
+      "carbs": 47.0,
+      "fat": 44.0,
+      "protein": 27.0,
+      "kcal": 692.0
+     }
+    },
+    "gemini-4-hydrogen": {
+     "photo": {
+      "carbs": 51.0,
+      "fat": 53.0,
+      "protein": 34.0,
+      "kcal": 817.0
+     },
+     "text": {
+      "carbs": 20.4,
+      "fat": 23.9,
+      "protein": 14.8,
+      "kcal": 355.9
+     },
+     "photo_text": {
+      "carbs": 58.7,
+      "fat": 48.0,
+      "protein": 32.0,
+      "kcal": 794.8
+     }
+    },
+    "gemini-4-neon+usda": {
+     "photo_text": {
+      "carbs": 58.7,
+      "fat": 45.4,
+      "protein": 30.9,
+      "kcal": 767.0
+     },
+     "photo": {
+      "carbs": 43.1,
+      "fat": 42.8,
+      "protein": 28.8,
+      "kcal": 672.8
+     },
+     "text": {
+      "carbs": 35.8,
+      "fat": 28.7,
+      "protein": 19.6,
+      "kcal": 479.9
+     }
+    },
+    "gemini-4-neon": {
+     "photo_text": {
+      "carbs": 56.7,
+      "fat": 42.2,
+      "protein": 30.6,
+      "kcal": 729.0
+     },
+     "text": {
+      "carbs": 24.7,
+      "fat": 27.3,
+      "protein": 18.2,
+      "kcal": 417.3
+     },
+     "photo": {
+      "carbs": 46.8,
+      "fat": 44.9,
+      "protein": 30.4,
+      "kcal": 712.9
+     }
+    },
+    "gpt-6-luna": {
+     "text": {
+      "carbs": 23.0,
+      "fat": 25.0,
+      "protein": 16.0,
+      "kcal": 381.0
+     },
+     "photo_text": {
+      "carbs": 56.0,
+      "fat": 51.0,
+      "protein": 35.0,
+      "kcal": 823.0
+     },
+     "photo": {
+      "carbs": 59.0,
+      "fat": 51.0,
+      "protein": 39.0,
+      "kcal": 851.0
+     }
+    },
+    "gpt-6.1-terra": {
+     "text": {
+      "carbs": 41.8,
+      "fat": 30.8,
+      "protein": 23.7,
+      "kcal": 539.2
+     },
+     "photo": {
+      "carbs": 53.8,
+      "fat": 44.9,
+      "protein": 31.6,
+      "kcal": 745.7
+     },
+     "photo_text": {
+      "carbs": 61.0,
+      "fat": 44.0,
+      "protein": 32.8,
+      "kcal": 771.2
+     }
+    },
+    "gpt-6.2-sol+usda": {
+     "photo": {
+      "carbs": 44.3,
+      "fat": 42.1,
+      "protein": 32.9,
+      "kcal": 687.7
+     },
+     "text": {
+      "carbs": 18.6,
+      "fat": 20.6,
+      "protein": 14.7,
+      "kcal": 318.6
+     },
+     "photo_text": {
+      "carbs": 52.5,
+      "fat": 40.6,
+      "protein": 29.7,
+      "kcal": 694.2
+     }
+    },
+    "gpt-6.2-sol+web": {
+     "photo_text": {
+      "carbs": 54.0,
+      "fat": 40.0,
+      "protein": 29.0,
+      "kcal": 692.0
+     },
+     "photo": {
+      "carbs": 49.0,
+      "fat": 42.0,
+      "protein": 28.5,
+      "kcal": 688.0
+     },
+     "text": {
+      "carbs": 21.3,
+      "fat": 23.2,
+      "protein": 16.3,
+      "kcal": 359.2
+     }
+    },
+    "gpt-6.2-sol": {
+     "text": {
+      "carbs": 21.8,
+      "fat": 22.5,
+      "protein": 15.9,
+      "kcal": 353.3
+     },
+     "photo_text": {
+      "carbs": 52.0,
+      "fat": 42.9,
+      "protein": 30.7,
+      "kcal": 716.9
+     },
+     "photo": {
+      "carbs": 48.0,
+      "fat": 42.0,
+      "protein": 29.0,
+      "kcal": 686.0
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06-spaghetti-amatriciana",
@@ -76,7 +5290,1266 @@
     "protein": 17.3,
     "kcal": 588.5
    },
-   "estimates": {}
+   "estimates": {
+    "claude-haiku-5.5": {
+     "photo": {
+      "carbs": 58.0,
+      "fat": 36.5,
+      "protein": 25.0,
+      "kcal": 660.5
+     },
+     "photo_text": {
+      "carbs": 70.0,
+      "fat": 36.0,
+      "protein": 25.0,
+      "kcal": 704.0
+     },
+     "text": {
+      "carbs": 72.0,
+      "fat": 39.0,
+      "protein": 25.0,
+      "kcal": 739.0
+     }
+    },
+    "claude-opus-5.5+usda": {
+     "photo": {
+      "carbs": 68.0,
+      "fat": 28.0,
+      "protein": 20.0,
+      "kcal": 604.0
+     },
+     "text": {
+      "carbs": 76.0,
+      "fat": 33.5,
+      "protein": 20.6,
+      "kcal": 687.9
+     },
+     "photo_text": {
+      "carbs": 66.0,
+      "fat": 26.0,
+      "protein": 21.0,
+      "kcal": 582.0
+     }
+    },
+    "claude-opus-5.5+web": {
+     "photo": {
+      "carbs": 62.0,
+      "fat": 26.5,
+      "protein": 20.5,
+      "kcal": 568.5
+     },
+     "photo_text": {
+      "carbs": 64.5,
+      "fat": 29.7,
+      "protein": 20.6,
+      "kcal": 607.7
+     },
+     "text": {
+      "carbs": 75.5,
+      "fat": 41.2,
+      "protein": 23.0,
+      "kcal": 764.8
+     }
+    },
+    "claude-opus-5.5": {
+     "photo": {
+      "carbs": 64.0,
+      "fat": 32.0,
+      "protein": 20.5,
+      "kcal": 626.0
+     },
+     "photo_text": {
+      "carbs": 62.0,
+      "fat": 23.7,
+      "protein": 18.0,
+      "kcal": 533.3
+     },
+     "text": {
+      "carbs": 86.0,
+      "fat": 47.0,
+      "protein": 25.0,
+      "kcal": 867.0
+     }
+    },
+    "claude-sonnet-5.5": {
+     "photo": {
+      "carbs": 61.0,
+      "fat": 23.5,
+      "protein": 20.0,
+      "kcal": 535.5
+     },
+     "photo_text": {
+      "carbs": 73.0,
+      "fat": 32.5,
+      "protein": 22.0,
+      "kcal": 672.5
+     },
+     "text": {
+      "carbs": 62.0,
+      "fat": 35.0,
+      "protein": 20.0,
+      "kcal": 643.0
+     }
+    },
+    "deepseek-v4.1-flash-1214": {
+     "photo": {
+      "carbs": 45.8,
+      "fat": 19.6,
+      "protein": 22.7,
+      "kcal": 450.4
+     },
+     "text": {
+      "carbs": 73.6,
+      "fat": 42.0,
+      "protein": 28.9,
+      "kcal": 788.0
+     },
+     "photo_text": {
+      "carbs": 55.7,
+      "fat": 33.6,
+      "protein": 19.8,
+      "kcal": 604.4
+     }
+    },
+    "gemini-4-carbon": {
+     "photo": {
+      "carbs": 55.0,
+      "fat": 29.0,
+      "protein": 22.0,
+      "kcal": 569.0
+     },
+     "photo_text": {
+      "carbs": 61.0,
+      "fat": 27.0,
+      "protein": 21.0,
+      "kcal": 571.0
+     },
+     "text": {
+      "carbs": 85.0,
+      "fat": 43.0,
+      "protein": 29.0,
+      "kcal": 843.0
+     }
+    },
+    "gemini-4-hydrogen": {
+     "photo": {
+      "carbs": 61.0,
+      "fat": 29.0,
+      "protein": 23.0,
+      "kcal": 597.0
+     },
+     "text": {
+      "carbs": 81.0,
+      "fat": 45.5,
+      "protein": 30.5,
+      "kcal": 855.5
+     },
+     "photo_text": {
+      "carbs": 70.5,
+      "fat": 32.5,
+      "protein": 21.5,
+      "kcal": 660.5
+     }
+    },
+    "gemini-4-neon+usda": {
+     "photo": {
+      "carbs": 62.5,
+      "fat": 28.5,
+      "protein": 26.0,
+      "kcal": 610.5
+     },
+     "text": {
+      "carbs": 78.0,
+      "fat": 39.0,
+      "protein": 28.0,
+      "kcal": 775.0
+     },
+     "photo_text": {
+      "carbs": 62.7,
+      "fat": 28.8,
+      "protein": 22.0,
+      "kcal": 598.0
+     }
+    },
+    "gemini-4-neon": {
+     "photo": {
+      "carbs": 60.0,
+      "fat": 30.0,
+      "protein": 22.0,
+      "kcal": 598.0
+     },
+     "text": {
+      "carbs": 83.0,
+      "fat": 36.0,
+      "protein": 30.0,
+      "kcal": 776.0
+     },
+     "photo_text": {
+      "carbs": 64.0,
+      "fat": 28.2,
+      "protein": 20.4,
+      "kcal": 591.4
+     }
+    },
+    "gpt-6-luna": {
+     "photo": {
+      "carbs": 60.0,
+      "fat": 20.0,
+      "protein": 23.0,
+      "kcal": 512.0
+     },
+     "photo_text": {
+      "carbs": 59.0,
+      "fat": 27.0,
+      "protein": 18.0,
+      "kcal": 551.0
+     },
+     "text": {
+      "carbs": 82.0,
+      "fat": 44.0,
+      "protein": 25.0,
+      "kcal": 824.0
+     }
+    },
+    "gpt-6.1-terra": {
+     "photo": {
+      "carbs": 69.3,
+      "fat": 34.8,
+      "protein": 23.8,
+      "kcal": 685.6
+     },
+     "photo_text": {
+      "carbs": 72.3,
+      "fat": 38.4,
+      "protein": 21.6,
+      "kcal": 721.2
+     },
+     "text": {
+      "carbs": 90.2,
+      "fat": 36.9,
+      "protein": 25.6,
+      "kcal": 795.3
+     }
+    },
+    "gpt-6.2-sol+usda": {
+     "photo": {
+      "carbs": 64.2,
+      "fat": 28.4,
+      "protein": 21.8,
+      "kcal": 599.6
+     },
+     "photo_text": {
+      "carbs": 62.7,
+      "fat": 31.0,
+      "protein": 21.3,
+      "kcal": 615.0
+     },
+     "text": {
+      "carbs": 78.2,
+      "fat": 38.0,
+      "protein": 26.8,
+      "kcal": 762.0
+     }
+    },
+    "gpt-6.2-sol+web": {
+     "photo": {
+      "carbs": 66.0,
+      "fat": 31.0,
+      "protein": 21.0,
+      "kcal": 627.0
+     },
+     "photo_text": {
+      "carbs": 66.0,
+      "fat": 36.0,
+      "protein": 22.0,
+      "kcal": 676.0
+     },
+     "text": {
+      "carbs": 77.2,
+      "fat": 35.7,
+      "protein": 25.3,
+      "kcal": 731.3
+     }
+    },
+    "gpt-6.2-sol": {
+     "photo": {
+      "carbs": 65.0,
+      "fat": 28.0,
+      "protein": 25.0,
+      "kcal": 612.0
+     },
+     "photo_text": {
+      "carbs": 68.0,
+      "fat": 33.0,
+      "protein": 22.5,
+      "kcal": 659.0
+     },
+     "text": {
+      "carbs": 75.0,
+      "fat": 34.5,
+      "protein": 25.0,
+      "kcal": 710.5
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-08-griechischer-salat",
+   "date": "2026-12-08",
+   "truth_method": "weighed",
+   "tags": [
+    "home",
+    "salad"
+   ],
+   "photos": 1,
+   "text": "Griechischer Salat: Gurke, Cherrytomaten und Feta mit Olivenöl und Balsamico",
+   "truth": {
+    "carbs": 5.5,
+    "fat": 23.6,
+    "protein": 12.4,
+    "kcal": 284.0
+   },
+   "estimates": {
+    "claude-haiku-5.5": {
+     "photo": {
+      "carbs": 10.0,
+      "fat": 26.0,
+      "protein": 16.0,
+      "kcal": 338.0
+     },
+     "photo_text": {
+      "carbs": 8.0,
+      "fat": 27.0,
+      "protein": 13.0,
+      "kcal": 327.0
+     },
+     "text": {
+      "carbs": 12.8,
+      "fat": 25.0,
+      "protein": 10.7,
+      "kcal": 319.0
+     }
+    },
+    "claude-opus-5.5+usda": {
+     "photo": {
+      "carbs": 8.1,
+      "fat": 20.1,
+      "protein": 9.7,
+      "kcal": 252.1
+     },
+     "photo_text": {
+      "carbs": 8.8,
+      "fat": 23.1,
+      "protein": 9.7,
+      "kcal": 281.9
+     },
+     "text": {
+      "carbs": 13.3,
+      "fat": 26.5,
+      "protein": 13.0,
+      "kcal": 343.7
+     }
+    },
+    "claude-opus-5.5+web": {
+     "photo": {
+      "carbs": 9.0,
+      "fat": 27.0,
+      "protein": 15.0,
+      "kcal": 339.0
+     },
+     "photo_text": {
+      "carbs": 6.6,
+      "fat": 24.3,
+      "protein": 13.4,
+      "kcal": 298.7
+     },
+     "text": {
+      "carbs": 11.0,
+      "fat": 25.0,
+      "protein": 11.0,
+      "kcal": 313.0
+     }
+    },
+    "claude-opus-5.5": {
+     "photo": {
+      "carbs": 8.0,
+      "fat": 24.0,
+      "protein": 14.0,
+      "kcal": 304.0
+     },
+     "photo_text": {
+      "carbs": 7.5,
+      "fat": 23.3,
+      "protein": 13.0,
+      "kcal": 291.7
+     },
+     "text": {
+      "carbs": 8.1,
+      "fat": 23.4,
+      "protein": 11.5,
+      "kcal": 289.0
+     }
+    },
+    "claude-sonnet-5.5": {
+     "photo": {
+      "carbs": 7.3,
+      "fat": 20.8,
+      "protein": 11.4,
+      "kcal": 262.0
+     },
+     "photo_text": {
+      "carbs": 8.5,
+      "fat": 17.4,
+      "protein": 10.0,
+      "kcal": 230.6
+     },
+     "text": {
+      "carbs": 13.0,
+      "fat": 19.5,
+      "protein": 11.0,
+      "kcal": 271.5
+     }
+    },
+    "deepseek-v4.1-flash-1214": {
+     "text": {
+      "carbs": 10.0,
+      "fat": 28.2,
+      "protein": 10.4,
+      "kcal": 335.4
+     },
+     "photo": {
+      "carbs": 7.0,
+      "fat": 24.7,
+      "protein": 13.4,
+      "kcal": 303.9
+     },
+     "photo_text": {
+      "carbs": 9.8,
+      "fat": 32.3,
+      "protein": 14.8,
+      "kcal": 389.1
+     }
+    },
+    "gemini-4-carbon": {
+     "photo": {
+      "carbs": 5.0,
+      "fat": 21.3,
+      "protein": 14.3,
+      "kcal": 268.9
+     },
+     "photo_text": {
+      "carbs": 6.8,
+      "fat": 28.4,
+      "protein": 16.4,
+      "kcal": 348.4
+     },
+     "text": {
+      "carbs": 11.3,
+      "fat": 35.5,
+      "protein": 19.4,
+      "kcal": 442.3
+     }
+    },
+    "gemini-4-hydrogen": {
+     "photo": {
+      "carbs": 5.7,
+      "fat": 22.1,
+      "protein": 13.4,
+      "kcal": 275.3
+     },
+     "photo_text": {
+      "carbs": 7.5,
+      "fat": 26.2,
+      "protein": 11.9,
+      "kcal": 313.4
+     },
+     "text": {
+      "carbs": 10.2,
+      "fat": 36.6,
+      "protein": 16.4,
+      "kcal": 435.8
+     }
+    },
+    "gemini-4-neon+usda": {
+     "photo": {
+      "carbs": 8.9,
+      "fat": 26.6,
+      "protein": 13.9,
+      "kcal": 330.6
+     },
+     "photo_text": {
+      "carbs": 9.3,
+      "fat": 29.0,
+      "protein": 15.0,
+      "kcal": 358.2
+     },
+     "text": {
+      "carbs": 11.5,
+      "fat": 36.1,
+      "protein": 17.9,
+      "kcal": 442.5
+     }
+    },
+    "gemini-4-neon": {
+     "photo": {
+      "carbs": 6.8,
+      "fat": 28.4,
+      "protein": 15.9,
+      "kcal": 346.4
+     },
+     "photo_text": {
+      "carbs": 7.5,
+      "fat": 30.3,
+      "protein": 16.0,
+      "kcal": 366.7
+     },
+     "text": {
+      "carbs": 10.8,
+      "fat": 37.6,
+      "protein": 17.4,
+      "kcal": 451.2
+     }
+    },
+    "gpt-6-luna": {
+     "photo": {
+      "carbs": 12.0,
+      "fat": 26.0,
+      "protein": 16.0,
+      "kcal": 346.0
+     },
+     "text": {
+      "carbs": 8.4,
+      "fat": 26.8,
+      "protein": 12.9,
+      "kcal": 326.4
+     },
+     "photo_text": {
+      "carbs": 12.6,
+      "fat": 33.3,
+      "protein": 17.4,
+      "kcal": 419.7
+     }
+    },
+    "gpt-6.1-terra": {
+     "photo": {
+      "carbs": 11.5,
+      "fat": 30.7,
+      "protein": 19.2,
+      "kcal": 399.1
+     },
+     "photo_text": {
+      "carbs": 9.6,
+      "fat": 31.5,
+      "protein": 16.0,
+      "kcal": 385.9
+     },
+     "text": {
+      "carbs": 10.6,
+      "fat": 36.6,
+      "protein": 16.5,
+      "kcal": 437.8
+     }
+    },
+    "gpt-6.2-sol+usda": {
+     "photo": {
+      "carbs": 9.8,
+      "fat": 25.4,
+      "protein": 13.7,
+      "kcal": 322.6
+     },
+     "photo_text": {
+      "carbs": 10.8,
+      "fat": 27.5,
+      "protein": 13.0,
+      "kcal": 342.7
+     },
+     "text": {
+      "carbs": 13.4,
+      "fat": 29.9,
+      "protein": 12.9,
+      "kcal": 374.3
+     }
+    },
+    "gpt-6.2-sol+web": {
+     "photo": {
+      "carbs": 8.6,
+      "fat": 24.5,
+      "protein": 12.9,
+      "kcal": 306.5
+     },
+     "photo_text": {
+      "carbs": 7.8,
+      "fat": 27.9,
+      "protein": 13.6,
+      "kcal": 336.7
+     },
+     "text": {
+      "carbs": 13.4,
+      "fat": 30.5,
+      "protein": 12.9,
+      "kcal": 379.7
+     }
+    },
+    "gpt-6.2-sol": {
+     "photo": {
+      "carbs": 6.5,
+      "fat": 24.5,
+      "protein": 13.0,
+      "kcal": 298.5
+     },
+     "photo_text": {
+      "carbs": 8.2,
+      "fat": 29.0,
+      "protein": 14.4,
+      "kcal": 351.4
+     },
+     "text": {
+      "carbs": 13.9,
+      "fat": 31.6,
+      "protein": 13.6,
+      "kcal": 394.4
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-08-mandarine",
+   "date": "2026-12-08",
+   "truth_method": "weighed",
+   "tags": [
+    "home",
+    "fruit"
+   ],
+   "photos": 1,
+   "text": "Eine geschälte Mandarine",
+   "truth": {
+    "carbs": 11.8,
+    "fat": 0.3,
+    "protein": 0.8,
+    "kcal": 53.1
+   },
+   "estimates": {
+    "claude-haiku-5.5": {
+     "photo": {
+      "carbs": 12.0,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 53.9
+     },
+     "photo_text": {
+      "carbs": 10.0,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 45.5
+     },
+     "text": {
+      "carbs": 9.0,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 40.2
+     }
+    },
+    "claude-opus-5.5+usda": {
+     "photo": {
+      "carbs": 11.5,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 51.9
+     },
+     "text": {
+      "carbs": 8.6,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 38.6
+     },
+     "photo_text": {
+      "carbs": 9.8,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 44.7
+     }
+    },
+    "claude-opus-5.5+web": {
+     "text": {
+      "carbs": 8.0,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 36.2
+     },
+     "photo": {
+      "carbs": 9.0,
+      "fat": 0.2,
+      "protein": 0.7,
+      "kcal": 40.6
+     },
+     "photo_text": {
+      "carbs": 10.5,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 47.5
+     }
+    },
+    "claude-opus-5.5": {
+     "photo_text": {
+      "carbs": 10.0,
+      "fat": 0.2,
+      "protein": 0.7,
+      "kcal": 44.6
+     },
+     "photo": {
+      "carbs": 10.4,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 47.1
+     },
+     "text": {
+      "carbs": 8.6,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 38.6
+     }
+    },
+    "claude-sonnet-5.5": {
+     "text": {
+      "carbs": 9.0,
+      "fat": 0.1,
+      "protein": 0.5,
+      "kcal": 38.9
+     },
+     "photo": {
+      "carbs": 10.5,
+      "fat": 0.2,
+      "protein": 0.9,
+      "kcal": 47.4
+     },
+     "photo_text": {
+      "carbs": 10.5,
+      "fat": 0.2,
+      "protein": 0.7,
+      "kcal": 46.6
+     }
+    },
+    "deepseek-v4.1-flash-1214": {
+     "photo": {
+      "carbs": 11.5,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 51.9
+     },
+     "text": {
+      "carbs": 10.0,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 45.5
+     },
+     "photo_text": {
+      "carbs": 8.8,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 40.7
+     }
+    },
+    "gemini-4-carbon": {
+     "photo": {
+      "carbs": 15.0,
+      "fat": 0.3,
+      "protein": 1.1,
+      "kcal": 67.1
+     },
+     "photo_text": {
+      "carbs": 9.0,
+      "fat": 0.3,
+      "protein": 0.6,
+      "kcal": 41.1
+     },
+     "text": {
+      "carbs": 9.0,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 41.5
+     }
+    },
+    "gemini-4-hydrogen": {
+     "text": {
+      "carbs": 7.4,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 33.8
+     },
+     "photo": {
+      "carbs": 9.0,
+      "fat": 0.2,
+      "protein": 0.7,
+      "kcal": 40.6
+     },
+     "photo_text": {
+      "carbs": 8.5,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 38.2
+     }
+    },
+    "gemini-4-neon+usda": {
+     "photo": {
+      "carbs": 10.2,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 46.7
+     },
+     "photo_text": {
+      "carbs": 9.3,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 42.7
+     },
+     "text": {
+      "carbs": 8.5,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 38.2
+     }
+    },
+    "gemini-4-neon": {
+     "photo_text": {
+      "carbs": 9.0,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 41.5
+     },
+     "photo": {
+      "carbs": 10.0,
+      "fat": 0.2,
+      "protein": 0.8,
+      "kcal": 45.0
+     },
+     "text": {
+      "carbs": 8.0,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 36.2
+     }
+    },
+    "gpt-6-luna": {
+     "photo_text": {
+      "carbs": 9.5,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 43.9
+     },
+     "text": {
+      "carbs": 8.5,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 38.2
+     },
+     "photo": {
+      "carbs": 17.3,
+      "fat": 0.5,
+      "protein": 1.2,
+      "kcal": 78.5
+     }
+    },
+    "gpt-6.1-terra": {
+     "photo": {
+      "carbs": 17.6,
+      "fat": 0.5,
+      "protein": 1.3,
+      "kcal": 80.1
+     },
+     "photo_text": {
+      "carbs": 11.5,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 51.9
+     },
+     "text": {
+      "carbs": 8.0,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 36.2
+     }
+    },
+    "gpt-6.2-sol+usda": {
+     "photo": {
+      "carbs": 12.7,
+      "fat": 0.3,
+      "protein": 0.9,
+      "kcal": 57.1
+     },
+     "text": {
+      "carbs": 10.2,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 46.3
+     },
+     "photo_text": {
+      "carbs": 10.2,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 46.3
+     }
+    },
+    "gpt-6.2-sol+web": {
+     "photo_text": {
+      "carbs": 9.8,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 44.7
+     },
+     "photo": {
+      "carbs": 11.5,
+      "fat": 0.3,
+      "protein": 0.8,
+      "kcal": 51.9
+     },
+     "text": {
+      "carbs": 9.2,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 41.0
+     }
+    },
+    "gpt-6.2-sol": {
+     "photo": {
+      "carbs": 12.1,
+      "fat": 0.3,
+      "protein": 0.9,
+      "kcal": 54.7
+     },
+     "photo_text": {
+      "carbs": 9.8,
+      "fat": 0.3,
+      "protein": 0.7,
+      "kcal": 44.7
+     },
+     "text": {
+      "carbs": 9.2,
+      "fat": 0.2,
+      "protein": 0.6,
+      "kcal": 41.0
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-11-salamipizza",
+   "date": "2026-12-11",
+   "truth_method": "label",
+   "tags": [
+    "home",
+    "pizza",
+    "packaged"
+   ],
+   "photos": 1,
+   "text": "Eine ganze Tiefkühl-Steinofenpizza mit Salami und Käse",
+   "truth": {
+    "carbs": 138.0,
+    "fat": 44.0,
+    "protein": 49.0,
+    "kcal": 1144.0
+   },
+   "estimates": {
+    "claude-haiku-5.5": {
+     "photo_text": {
+      "carbs": 100.0,
+      "fat": 37.0,
+      "protein": 49.0,
+      "kcal": 929.0
+     },
+     "photo": {
+      "carbs": 135.0,
+      "fat": 41.0,
+      "protein": 60.0,
+      "kcal": 1149.0
+     },
+     "text": {
+      "carbs": 96.0,
+      "fat": 42.0,
+      "protein": 46.0,
+      "kcal": 946.0
+     }
+    },
+    "claude-opus-5.5+usda": {
+     "text": {
+      "carbs": 82.0,
+      "fat": 35.0,
+      "protein": 33.0,
+      "kcal": 775.0
+     },
+     "photo_text": {
+      "carbs": 98.0,
+      "fat": 34.0,
+      "protein": 37.0,
+      "kcal": 846.0
+     },
+     "photo": {
+      "carbs": 114.0,
+      "fat": 40.0,
+      "protein": 47.0,
+      "kcal": 1004.0
+     }
+    },
+    "claude-opus-5.5+web": {
+     "photo": {
+      "carbs": 131.0,
+      "fat": 44.0,
+      "protein": 47.0,
+      "kcal": 1108.0
+     },
+     "text": {
+      "carbs": 86.0,
+      "fat": 34.0,
+      "protein": 32.0,
+      "kcal": 778.0
+     },
+     "photo_text": {
+      "carbs": 97.0,
+      "fat": 30.0,
+      "protein": 37.0,
+      "kcal": 806.0
+     }
+    },
+    "claude-opus-5.5": {
+     "text": {
+      "carbs": 87.0,
+      "fat": 34.0,
+      "protein": 32.0,
+      "kcal": 782.0
+     },
+     "photo": {
+      "carbs": 121.0,
+      "fat": 40.0,
+      "protein": 48.0,
+      "kcal": 1036.0
+     },
+     "photo_text": {
+      "carbs": 92.0,
+      "fat": 34.0,
+      "protein": 34.0,
+      "kcal": 810.0
+     }
+    },
+    "claude-sonnet-5.5": {
+     "text": {
+      "carbs": 90.0,
+      "fat": 30.0,
+      "protein": 34.0,
+      "kcal": 766.0
+     },
+     "photo": {
+      "carbs": 104.0,
+      "fat": 37.0,
+      "protein": 48.0,
+      "kcal": 941.0
+     },
+     "photo_text": {
+      "carbs": 94.0,
+      "fat": 33.0,
+      "protein": 40.0,
+      "kcal": 833.0
+     }
+    },
+    "deepseek-v4.1-flash-1214": {
+     "text": {
+      "carbs": 100.0,
+      "fat": 42.0,
+      "protein": 40.0,
+      "kcal": 938.0
+     },
+     "photo": {
+      "carbs": 105.5,
+      "fat": 42.5,
+      "protein": 47.0,
+      "kcal": 992.5
+     },
+     "photo_text": {
+      "carbs": 95.0,
+      "fat": 38.0,
+      "protein": 37.0,
+      "kcal": 870.0
+     }
+    },
+    "gemini-4-carbon": {
+     "photo": {
+      "carbs": 107.0,
+      "fat": 36.0,
+      "protein": 47.0,
+      "kcal": 940.0
+     },
+     "photo_text": {
+      "carbs": 110.0,
+      "fat": 34.0,
+      "protein": 45.0,
+      "kcal": 926.0
+     },
+     "text": {
+      "carbs": 90.0,
+      "fat": 34.0,
+      "protein": 35.0,
+      "kcal": 806.0
+     }
+    },
+    "gemini-4-hydrogen": {
+     "text": {
+      "carbs": 92.0,
+      "fat": 36.0,
+      "protein": 34.0,
+      "kcal": 828.0
+     },
+     "photo": {
+      "carbs": 119.0,
+      "fat": 45.0,
+      "protein": 53.0,
+      "kcal": 1093.0
+     },
+     "photo_text": {
+      "carbs": 98.0,
+      "fat": 34.0,
+      "protein": 39.0,
+      "kcal": 854.0
+     }
+    },
+    "gemini-4-neon+usda": {
+     "text": {
+      "carbs": 92.0,
+      "fat": 36.0,
+      "protein": 35.0,
+      "kcal": 832.0
+     },
+     "photo": {
+      "carbs": 112.5,
+      "fat": 41.0,
+      "protein": 51.5,
+      "kcal": 1025.0
+     },
+     "photo_text": {
+      "carbs": 95.0,
+      "fat": 35.0,
+      "protein": 37.0,
+      "kcal": 843.0
+     }
+    },
+    "gemini-4-neon": {
+     "photo": {
+      "carbs": 102.0,
+      "fat": 40.0,
+      "protein": 48.0,
+      "kcal": 960.0
+     },
+     "text": {
+      "carbs": 92.0,
+      "fat": 36.0,
+      "protein": 34.0,
+      "kcal": 828.0
+     },
+     "photo_text": {
+      "carbs": 98.0,
+      "fat": 33.0,
+      "protein": 37.0,
+      "kcal": 837.0
+     }
+    },
+    "gpt-6-luna": {
+     "photo": {
+      "carbs": 118.0,
+      "fat": 58.0,
+      "protein": 60.0,
+      "kcal": 1234.0
+     },
+     "photo_text": {
+      "carbs": 104.0,
+      "fat": 35.0,
+      "protein": 43.0,
+      "kcal": 903.0
+     },
+     "text": {
+      "carbs": 100.0,
+      "fat": 34.0,
+      "protein": 42.0,
+      "kcal": 874.0
+     }
+    },
+    "gpt-6.1-terra": {
+     "photo": {
+      "carbs": 122.0,
+      "fat": 46.0,
+      "protein": 54.0,
+      "kcal": 1118.0
+     },
+     "photo_text": {
+      "carbs": 88.0,
+      "fat": 33.0,
+      "protein": 33.0,
+      "kcal": 781.0
+     },
+     "text": {
+      "carbs": 95.5,
+      "fat": 31.0,
+      "protein": 38.0,
+      "kcal": 813.0
+     }
+    },
+    "gpt-6.2-sol+usda": {
+     "text": {
+      "carbs": 89.0,
+      "fat": 32.0,
+      "protein": 36.0,
+      "kcal": 788.0
+     },
+     "photo": {
+      "carbs": 118.0,
+      "fat": 41.0,
+      "protein": 49.0,
+      "kcal": 1037.0
+     },
+     "photo_text": {
+      "carbs": 95.5,
+      "fat": 37.0,
+      "protein": 41.0,
+      "kcal": 879.0
+     }
+    },
+    "gpt-6.2-sol+web": {
+     "photo": {
+      "carbs": 112.0,
+      "fat": 44.0,
+      "protein": 53.0,
+      "kcal": 1056.0
+     },
+     "text": {
+      "carbs": 87.0,
+      "fat": 32.0,
+      "protein": 36.0,
+      "kcal": 780.0
+     },
+     "photo_text": {
+      "carbs": 94.0,
+      "fat": 33.0,
+      "protein": 39.0,
+      "kcal": 829.0
+     }
+    },
+    "gpt-6.2-sol": {
+     "photo": {
+      "carbs": 117.0,
+      "fat": 43.0,
+      "protein": 50.0,
+      "kcal": 1055.0
+     },
+     "photo_text": {
+      "carbs": 95.5,
+      "fat": 34.0,
+      "protein": 40.0,
+      "kcal": 848.0
+     },
+     "text": {
+      "carbs": 91.5,
+      "fat": 34.0,
+      "protein": 39.0,
+      "kcal": 828.0
+     }
+    }
+   }
   }
  ]
 }
